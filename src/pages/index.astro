@@ -1,90 +1,41 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
-import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug"
+import Layout from "@/layouts/Layout.astro"
 
-const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const last_posts = posts.slice(0, 3);
+import About from "@/components/sections/About.astro"
+import Education from "@/components/sections/Education.astro"
+import Experience from "@/components/sections/Experience.astro"
+import Hero from "@/components/sections/Hero.astro"
+import Projects from "@/components/sections/Projects.astro"
+import Skills from "@/components/sections/Skills.astro"
+import KeyboardManager from "@/components/KeyboardManager.astro"
+
+import { basics } from "@cv"
+const { name, label } = basics
 ---
 
-<BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5 text-center">
-    <div class="text-3xl font-bold">Rafael Greca Vieira</div>
-    <div class="text-0.5xl py-4 font-bold">Machine Learning Engineer and Data Scientist</div>
-    <div class="py-2 text-justify">
-      <text class="text-lg">
-        Natural Language Processing, Python, MLOps, Deep Learning, and Machine Learning are among the topics that pique my interest. Also, I'm interested in working as a Machine Learning Engineer. Right now, I am studying about MLOps, Natural Language Processing, and PyTorch. In my spare time, I like to play (and watch) basketball and soccer, learn new languages (currently, I am improving my English and planning to learn Italian!), watch horror and thriller movies, and work on personal projects. Enjoy your stay!
-      </text>
-    </div>
-  </div>
+<Layout title={`Portafolio de ${name} - ${label}`}>
+  <main>
+    <Hero />
+    <About />
+    <Experience />
+    <Education />
+    <Projects />
+    <Skills />
+  </main>
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-2">Lastest Projects</div>
-  </div>
+  <KeyboardManager />
+</Layout>
 
-  <HorizontalCard
-    title="Numbeo Scraper"
-    img="/numbeo.webp"
-    desc="In order to save time when searching for information about the quality of life in a particular country or city, the project's goal is to use web scraping frameworks (in this case, the BeautifulSoup4 library) to extract data from Numbeo's website."
-    url="https://github.com/rafaelgreca/e2e-mlops-project"
-    badge="NEW"
-    tags={["Python", "Web Scraping", "GitHub Actions"]}
-  />
-
-  <HorizontalCard
-    title="End-to-end MLOps Project"
-    img="/e2e.webp"
-    desc="The purpose of this project's design, development, and structure is to create an end-to-end Machine Learning Operations (MLOps) lifecycle to classify an individual's level of obesity based on their physical characteristics and eating habits."
-    url="https://github.com/rafaelgreca/e2e-mlops-project"
-    tags={["Machine Learning", "MLOps", "Python", "Obesity Level Classification", "Multiclass Classification", "End-to-end"]}
-  />
-  
-  <HorizontalCard
-    title="ScratchML"
-    img="/scratchml.webp"
-    desc="A Python library called ScratchML was created to build the most fundamental Machine Learning models from scratch (using only Numpy), emphasizing producing user-friendly, straightforward, and easy-to-use implementations for novices and enthusiasts."
-    url="https://github.com/rafaelgreca/scratchml"
-    tags={["Machine Learning", "Deep Learning", "Scratch", "Algorithms"]}
-  />
-  
-  <HorizontalCard
-    title="MLflow with Natural Language Processing"
-    img="/imdb.webp"
-    desc="In this project, we trained a Random Forest, XGBoost, and a BERT model to predict movies' genres based on their descriptions using an IMDb dataset hosted on Kaggle's website. Its main goal was to understand the applicability of the MLflow framework and how to use it to track different models during the training and evaluation steps, while also learning about the model's versioning and registry."
-    url="https://github.com/rafaelgreca/mlflow-example"
-    tags={["MLOps", "NLP", "MLflow", "Python", "Text Classification", "Machine Learning"]}
-  />
-
-  <div>
-    <div class="text-3xl w-full font-bold mb-2">Latest Post</div>
-  </div>
-
-  {
-    last_posts.map((post) => (
-      <>
-        <HorizontalCard
-          title={post.data.title}
-          img={post.data.heroImage}
-          desc={post.data.description}
-          url={"/blog/" + createSlug(post.data.title, post.slug)}
-          target="_self"
-          badge={post.data.badge}
-        />
-      </>
-    ))
+<style>
+  main {
+    padding: 4rem;
+    margin: auto;
+    width: 100%;
   }
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-2">Lastest Publication</div>
-  </div>
-
-  <HorizontalCard
-    title="A Speech Emotion Recognition Approach Using Discrete Wavelet Transform and Deep Learning Techniques in a Brazilian Portuguese Corpus"
-    desc="The study of emotion encompasses the human mind's cognitive processes and psychological states. With the rapid advancement and declining costs of technology, researchers have become increasingly focused on capturing voice, gestures, facial expressions, and other expressions of emotion. In this study, we combine a Deep Learning model with the Wavelet Transform technique for the task of Speech Emotion Recognition, which aims to detect and identify emotions in informal and spontaneous speech, part of a Brazilian-Portuguese corpus, achieving a macro F1-score of 0.566 and a ROC-AUC score of 0.7217 on the CORAA database, while surpassing the results achieved in another work presented at the International Conference on Computational Processing of Portuguese Language 2022, which uses the same architecture together with transfer learning techniques, by up to 11% macro F1. Our methodology integrates a deep learning model with advanced signal processing techniques. Specifically, we leverage a pre-trained large-scale neural network architecture tailored for audio analysis, incorporating Discrete Wavelet Transform and Mel Spectrogram features to enhance the model’s performance. Additionally, we apply the SpecAugment technique for effective data augmentation. Our approach is positioned as the second-best overall and the top-performing method among those that do not utilize open-set techniques, such as using other datasets or using transfer learning techniques during the model training, while being one of the few works that excelled the proposed baselines when compared with the works presented at the event."
-    url="https://seer.ufrgs.br/index.php/rita/article/view/143123"
-    badge="NEW"
-    tags={["Natural Language Processing", "Speech Emotion Recognition", "Deep Learning", "Convolutional Neural Network", "Discrete Wavelet Transform"]}
-  />
-
-</BaseLayout>
+  @media (width <= 700px) {
+    main {
+      padding: 2rem;
+    }
+  }
+</style>
