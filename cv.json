@@ -30,11 +30,20 @@
   },
   "work": [
     {
+      "name": "MeetRox",
+      "position": "Data Scientist",
+      "url": "https://meetrox.ai/",
+      "startDate": "2026-03",
+      "endDate": null,
+      "location": "Curitiba, Paraná, Brazil",
+      "workType": "Remote"
+    },
+    {
       "name": "Driva",
       "position": "Data Scientist",
       "url": "https://driva.io/",
       "startDate": "2025-03",
-      "endDate": "2025-12",
+      "endDate": "2026-01",
       "location": "Curitiba, Paraná, Brazil",
       "workType": "Remote",
       "highlights": [
