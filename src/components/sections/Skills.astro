@@ -1,0 +1,124 @@
+---
+import Section from "../Section.astro"
+import HTML from "@/icons/html.astro"
+import CSS from "@/icons/css.astro"
+import JavaScript from "@/icons/javascript.astro"
+import TypeScript from "@/icons/type.astro"
+import React from "@/icons/react.astro"
+import Node from "@/icons/node.astro"
+import MySQL from "@/icons/sql.astro"
+import Git from "@/icons/git.astro"
+import GitHub from "@/icons/GitHub.astro"
+import Tailwind from "@/icons/tailwind.astro"
+import Next from "@/icons/next.astro"
+import { skills } from "@cv"
+import Swift from "@/icons/swift.astro"
+import SwiftUI from "@/icons/swiftui.astro"
+import Kotlin from "@/icons/kotlin.astro"
+import Flutter from "@/icons/flutter.astro"
+
+const SKILLS_ICONS: Record<string, any> = {
+  HTML,
+  CSS,
+  JavaScript,
+  TypeScript,
+  React,
+  Node,
+  MySQL,
+  Git,
+  GitHub,
+  Next,
+  Tailwind,
+  Swift,
+  SwiftUI,
+  Kotlin,
+  Flutter,
+}
+
+const hasCategories = skills.some(s => s.category)
+
+const grouped = skills.reduce((acc, skill) => {
+  const cat = skill.category ?? ""
+  ;(acc[cat] ??= []).push(skill)
+  return acc
+}, {} as Record<string, typeof skills>)
+
+const categoryEntries = Object.entries(grouped)
+---
+
+<Section title="Skills">
+  {hasCategories ? (
+    <div class="categories">
+      {categoryEntries.map(([category, categorySkills]) => (
+        <div class="category-group">
+          {category && <h3 class="category-label">{category}</h3>}
+          <ul>
+            {categorySkills.map(({ name }) => {
+              const iconName = name === "Next.js" ? "Next" : name
+              const Icon = SKILLS_ICONS[iconName]
+              return (
+                <li>
+                  {Icon && <Icon />} <span>{name}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <ul>
+      {skills.map(({ name }) => {
+        const iconName = name === "Next.js" ? "Next" : name
+        const Icon = SKILLS_ICONS[iconName]
+        return (
+          <li>
+            {Icon && <Icon />} <span>{name}</span>
+          </li>
+        )
+      })}
+    </ul>
+  )}
+</Section>
+
+<style>
+  ul {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  li {
+    align-items: center;
+    background: var(--bg-subtle);
+    border-radius: 6px;
+    color: var(--text-primary);
+    display: flex;
+    font-size: 0.8rem;
+    font-weight: 500;
+    gap: 4px;
+    padding: 0.2rem 0.6rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .categories {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .category-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .category-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+</style>
