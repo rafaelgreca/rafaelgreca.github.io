@@ -1,49 +1,55 @@
 ---
 import Section from "../Section.astro"
-
 import { work } from "@cv"
+
+function formatDate(dateStr: string): string {
+  const parts = dateStr.split('-')
+  const year = parseInt(parts[0])
+  const month = parts[1] ? parseInt(parts[1]) - 1 : 0
+  return new Date(year, month, 1).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+  })
+}
 ---
 
-<Section title="Experiencia laboral">
+<Section title="Work Experience">
   <ul>
     {
       work.map(
-        ({ name, startDate, endDate, position, summary, highlights, url }) => {
-          const startYear = new Date(startDate).getFullYear()
-          const endYear =
-            endDate != null ? new Date(endDate).getFullYear() : "Actual"
+        ({ name, startDate, endDate, position, highlights, url, location, workType }) => {
+          const startFormatted = formatDate(startDate)
+          const endFormatted = endDate != null ? formatDate(endDate) : "Present"
+          const meta = [location, workType].filter(Boolean).join(" · ")
 
           return (
             <li>
               <article>
                 <header>
-                  <div>
+                  <div class="info-col">
                     <h3>
-                      <a href={url} title={`Ver ${name}`} target="_blank">
+                      <a href={url} title={`View ${name}`} target="_blank">
                         {name}
                       </a>
                     </h3>
                     <h4>{position}</h4>
+                    {meta && <p class="meta">{meta}</p>}
                   </div>
 
-                  <div>
-                    <time 
-                      datetime={startDate}
-                      data-title={startDate}>
-                        {startYear}
-                    </time>
+                  <div class="date-col">
+                    <time datetime={startDate}>{startFormatted}</time>
                     {" - "}
-                    <time 
-                      datetime={endDate}
-                      data-title={endDate}>
-                        {endYear}
-                    </time>
+                    <time datetime={endDate ?? undefined}>{endFormatted}</time>
                   </div>
                 </header>
 
-                <footer>
-                  <p>{summary}</p>
-                </footer>
+                {highlights && highlights.length > 0 && (
+                  <ul class="highlights">
+                    {highlights.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
               </article>
             </li>
           )
@@ -61,12 +67,12 @@ import { work } from "@cv"
   }
 
   article h3 {
-    font-weight: 500;
-    color: #111;
+    font-weight: 700;
+    color: var(--text-primary);
   }
 
   article a {
-    color: #111;
+    color: var(--text-primary);
   }
 
   article a:hover {
@@ -74,55 +80,62 @@ import { work } from "@cv"
   }
 
   article h4 {
-    color: #222;
+    color: var(--text-muted);
     font-weight: 400;
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    opacity: 0.8;
   }
 
   header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
     margin-bottom: 4px;
   }
 
-  time {
-    color: #555;
+  .info-col {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .date-col {
+    min-width: 170px;
+    text-align: right;
+    flex-shrink: 0;
+    color: var(--text-muted);
     font-size: 0.85rem;
-    min-width: 102px;
+  }
+
+  time {
     cursor: default;
   }
 
-  [data-title]:hover:after {
-    opacity: 1;
-    transition: all 0.1s ease-in-out 0.5s;
-    visibility: visible;
+  .highlights {
+    list-style: disc;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
   }
 
-  [data-title]:after {
-    content: attr(data-title);
-    background-color: #333;
-    color: #fff;
-    font-size: .75rem;
-    font-family: Menlo, Monaco, Lucida Console, "Courier New", monospace;;
-    position: absolute;
-    padding: .2rem .5rem;
-    bottom: -1.4rem;
-    left: 50%;
-    white-space: nowrap;
-    box-shadow: 1px 1px 1px #222222;
-    opacity: 0;
-    border: 1px solid #111111;
-    z-index: 99999;
-    visibility: hidden;
-    border-radius: 6px;
-  }
-
-  [data-title] {
-    position: relative;
+  .highlights li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
   }
 
   @media (width <= 700px) {
-    time {
+    .date-col {
+      min-width: 120px;
       text-align: right;
     }
   }

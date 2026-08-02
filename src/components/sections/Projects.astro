@@ -5,26 +5,27 @@ import Section from "../Section.astro"
 import { projects } from "@cv"
 ---
 
-<Section title="Proyectos">
+<Section title="Selected Projects">
   <ul>
     {
       projects.map(
-        ({ url, description, highlights, name, isActive, github }) => {
+        ({ url, description, highlights, name, isActive, isNew, github }) => {
           return (
             <li>
               <article>
                 <header>
                   <h3>
-                    <a href={url} target="_blank" title={`Ver el proyecto ${name}`}>
+                    <a href={url} target="_blank" title={`View project ${name}`}>
                       {name}
                     </a>
-                    {isActive && <span>•</span>}
+                    {isNew && <span class="badge-new">New</span>}
+                    {isActive && <span class="dot">•</span>}
                     {github && (
                       <a
                         class="github-code-link"
                         href={github}
                         target="_blank"
-                        title={`Ver código fuente del proyecto ${name}`}
+                        title={`View source code for ${name}`}
                       >
                         <GitHub />
                       </a>
@@ -56,12 +57,18 @@ import { projects } from "@cv"
 
   article {
     border-radius: 8px;
-    border: 1px solid #f2f2f2;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
     gap: 16px;
     display: flex;
     flex-direction: column;
     padding: 16px;
     height: 100%;
+    transition: border-color 0.2s ease;
+  }
+
+  article:hover {
+    border-color: var(--border-strong);
   }
 
   article header {
@@ -73,7 +80,7 @@ import { projects } from "@cv"
   }
 
   article a {
-    color: #111;
+    color: var(--text-primary);
   }
 
   article a:hover {
@@ -81,17 +88,32 @@ import { projects } from "@cv"
   }
 
   article p {
-    font-size: 0.75rem;
-    line-height: 1.2rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
     margin-bottom: 4px;
   }
 
-  article h3 span {
-    color: rgb(0, 188, 47);
+  .dot {
+    color: var(--accent-green);
     animation-name: flicker;
     animation-duration: 3s;
     animation-timing-function: ease-in;
     animation-iteration-count: infinite;
+  }
+
+  .badge-new {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: #3b82f6;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    vertical-align: middle;
+    margin-left: 4px;
+    line-height: 1.4;
   }
 
   footer {
@@ -103,9 +125,9 @@ import { projects } from "@cv"
 
   footer span {
     border-radius: 6px;
-    background: #eee;
-    color: #444;
-    font-size: 0.6rem;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 0.7rem;
     font-weight: 500;
     padding: 0.2rem 0.6rem;
   }
@@ -132,14 +154,14 @@ import { projects } from "@cv"
     }
 
     article {
-      border: none;
-      box-shadow: 0 1px 1px #f2f2f2;
-      padding: 0 0 16px 0;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      padding: 16px;
     }
   }
 
   @media print {
-    article h3 span {
+    .dot {
       animation-name: none;
     }
   }

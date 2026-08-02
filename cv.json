@@ -1,275 +1,183 @@
 {
   "basics": {
-    "name": "Miguel Ángel Durán",
-    "label": "Full-Stack developer with more than 15 years of experience & development content creator",
+    "name": "Rafael Greca Vieira",
+    "label": "Machine Learning Engineer and Data Scientist",
     "image": "/me.webp",
-    "email": "miduga@gmail.com",
-    "phone": "+34 688888888",
-    "url": "https://midu.dev",
-    "summary": "+15 years of experience as a web developer. Currently I am a content creator and development dommunicator. I live in Barcelona, Spain. I have worked in different environments: from accelerating the development of start-ups to leading teams in multinational companies.",
+    "email": "me@rgrecav.com",
+    "phone": "",
+    "url": "https://rgrecav.com/",
+    "summary": "I'm a self-taught and dedicated professional passionate about Artificial Intelligence. I actively seek out new challenges, stay current with the latest advancements, and work on personal projects to deepen my knowledge. My main areas of interest include Natural Language Processing, Deep Learning, Machine Learning, MLOps, and Python. Currently open to remote or on-site opportunities across Europe as a Machine Learning Engineer or Data Scientist, eligible to work in the EU without visa sponsorship.",
+    "hobbies": ["Watching movies", "Watching soccer and basketball", "Finances and investing", "Learning new languages and cultures"],
     "location": {
       "address": "",
-      "postalCode": "08820",
-      "city": "el Prat de Llobregat",
-      "countryCode": "ES",
-      "region": "Spain"
+      "postalCode": "",
+      "city": "São Lourenço",
+      "countryCode": "BR",
+      "region": "Brazil"
     },
     "profiles": [
       {
         "network": "LinkedIn",
-        "username": "midudev",
-        "url": "https://linkedin.com/in/midudev"
-      },
-      {
-        "network": "X",
-        "username": "midudev",
-        "url": "https://x.com/midudev"
+        "username": "rafaelgreca",
+        "url": "https://linkedin.com/in/rafaelgreca"
       },
       {
         "network": "GitHub",
-        "username": "midudev",
-        "url": "https://github.com/midudev"
+        "username": "rafaelgreca",
+        "url": "https://github.com/rafaelgreca"
       }
     ]
   },
   "work": [
     {
-      "name": "midudev",
-      "position": "Web programming communicator",
-      "url": "https://twitch.tv/midudev",
-      "startDate": "2021-01-01",
-      "endDate": null,
-      "summary": "Most watched development streamer in Spanish on Twitch. +1 million followers across all my social networks. Recognised by Google, Microsoft and GitHub for my impact on the development community.",
+      "name": "Driva",
+      "position": "Data Scientist",
+      "url": "https://driva.io/",
+      "startDate": "2025-03",
+      "endDate": "2025-12",
+      "location": "Curitiba, Paraná, Brazil",
+      "workType": "Remote",
       "highlights": [
-        "Started the company"
+        "Reduced false positives by 21% and improved accuracy by 14% in an e-commerce classifier model using a tree-based algorithm and a streamlined data pipeline with PySpark, cutting processing time and memory usage by 33%.",
+        "Created a Python/AWS model with Scikit-learn to match LinkedIn profiles to CNPJs (Brazilian company registry), achieving 83% precision, reducing manual effort, and improving a core product.",
+        "Built a machine learning model utilizing Python, AWS, and Scikit-learn to categorize e-commerce websites into relevant segments, helping a client identify new leads and connect with potential customers.",
+        "Used prompt engineering with the OpenAI API to support data labeling and validation, ensuring high-quality datasets for training ML models.",
+        "Served as tech lead for an intern, providing 1:1 mentorship, teaching core data science and AI concepts, guiding model development, and aligning work with business objectives.",
+        "Developed a data engineering solution to verify a company's location by matching its CNPJ and CNAEs to ANEEL's geographic distributor database using a HEX approach."
       ]
     },
     {
-      "name": "Adevinta",
-      "position": "Lead Frontend Architect",
-      "url": "https://twitch.tv/midudev",
-      "startDate": "2016-06-01",
-      "endDate": "2022-09-01",
-      "summary": "I led a technical convergence between different products and migrated from a monolithic architecture to a more flexible and optimised one. I fostered best practices and performance culture improvements, as well as rapid delivery of value to users.",
+      "name": "CPQD",
+      "position": "Machine Learning Researcher",
+      "url": "https://www.cpqd.com.br/",
+      "startDate": "2022-04",
+      "endDate": "2025-03",
+      "location": "Campinas, São Paulo, Brazil",
+      "workType": "Remote",
       "highlights": [
-        "Started the company"
+        "Improved a voice activity detection system, increasing accuracy by over 20% and reducing false positives by 12%, thus enhancing the performance of the company’s speech recognition product.",
+        "Developed a supervised sentiment analysis model using a combination of artificial neural networks and a tree-based classifier, enabling actionable insights into user satisfaction with client products.",
+        "Engineered a tree-based text classification model to analyze product reviews, providing insights to guide client business decisions.",
+        "Designed an unsupervised clustering model to monitor internal combustion engine conditions and detect early failures. The results led to a paper submission to an international automotive engineering symposium.",
+        "Implemented a C-based sound event classification system, combining ML and signal processing for near real-time inference on Arduino hardware with high accuracy.",
+        "Built a supervised ML model for classifying dental prosthesis quality in an Industry 4.0 scenario, supporting defect detection and improving batch-level production monitoring.",
+        "Collaborated on a model for sleep stage classification, using heartbeat data from wrist-worn devices to enable non-invasive monitoring.",
+        "Authored technical documentation, patent applications, software registrations, and research papers related to the developed models."
       ]
     },
     {
-      "name": "Hubii",
-      "position": "Senior FrontEnd Developer",
-      "startDate": "2011-03-01",
-      "endDate": "2016-05-01",
-      "summary": "I developed a geolocated news platform and an API to consume the information. Scaled services to support the load of over hundreds of thousands of requests per day. Cut delivery times and deployments to production by half. Collaborated with Mozilla and Telefónica to develop the first FirefoxOS TV app.",
-      "highlights": [
-        "Started the company"
+      "name": "Zenvia",
+      "position": "Data Scientist",
+      "url": "https://zenvia.com/",
+      "startDate": "2021-03",
+      "endDate": "2022-04",
+      "location": "Itajubá, Minas Gerais, Brazil",
+      "workType": "Remote",
+      "highlights": [ 
+        "Built new machine learning and deep learning models for NLP tasks, such as sentiment analysis, clustering, and topic classification, enabling performance insights for client chatbots.",
+        "Improved data processing speed and memory efficiency by over 4 times by redesigning the data acquisition and preprocessing pipeline using multiprocessing and simplified functions.",
+        "Improved customer engagement by more than 15% by improving the company’s communication channel recommendation algorithm through a statistical, rule-based approach.",
+        "Delivered data visualizations and analytics reports that supported the curatorial team in data-driven business decision-making."
       ]
     }
   ],
-  "volunteer": [{
-    "organization": "Organization",
-    "position": "Volunteer",
-    "url": "https://organization.com/",
-    "startDate": "2012-01-01",
-    "endDate": "2013-01-01",
-    "summary": "Description…",
-    "highlights": [
-      "Awarded 'Volunteer of the Month'"
-    ]
-  }],
-  "education": [{
-    "institution": "Universitat Oberta de Catalunya",
-    "url": "https://www.uoc.edu/portal/es/index.html",
-    "area": "Software Engineer",
-    "studyType": "Bachelor",
-    "startDate": "2003-01-01",
-    "endDate": "2009-01-01",
-    "score": "4.0",
-    "courses": [
-      "DB1101 - Basic SQL"
-    ]
-  }],
-  "awards": [{
-    "title": "Award",
-    "date": "2014-11-01",
-    "awarder": "Company",
-    "summary": "There is no spoon."
-  }],
-  "certificates": [{
-    "name": "Certificate",
-    "date": "2021-11-07",
-    "issuer": "Company",
-    "url": "https://certificate.com"
-  }],
-  "publications": [{
-    "name": "Publication",
-    "publisher": "Company",
-    "releaseDate": "2014-10-01",
-    "url": "https://publication.com",
-    "summary": "Description…"
-  }],
-  "skills": [
+  "education": [
     {
-      "name": "HTML",
-      "level": "Master",
-      "keywords": [
-        "Web development", "Frontend"
-      ]
+      "institution": "University of São Paulo",
+      "area": "Artificial Intelligence and Big Data",
+      "studyType": "Master of Business Administration (MBA)",
+      "startDate": "2022-07",
+      "endDate": "2023-10"
     },
     {
-      "name": "CSS",
-      "level": "Master",
-      "keywords": [
-        "Web development", "Frontend", "Diseño Responsive"
-      ]
-    },
-    {
-      "name": "JavaScript",
-      "level": "Master",
-      "keywords": [
-        "Web development", "Frontend", "Backend", "Fullstack"
-      ]
-    },
-    {
-      "name": "Tailwind",
-      "level": "Advanced",
-      "keywords": [
-        "Web development", "Frontend", "CSS Framework", "Diseño Responsive"
-      ]
-    },
-    {
-      "name": "TypeScript",
-      "level": "Advanced",
-      "keywords": [
-        "Web development", "Frontend", "Backend", "JavaScript Superset"
-      ]
-    },
-    {
-      "name": "Node",
-      "level": "Advanced",
-      "keywords": [
-        "Web development", "Backend", "JavaScript", "Servidor"
-      ]
-    },
-    {
-      "name": "MySQL",
-      "level": "Advanced",
-      "keywords": [
-        "Bases de Datos", "SQL", "Database", "Backend"
-      ]
-    },
-    {
-      "name": "Git",
-      "level": "Advanced",
-      "keywords": [
-        "Version control", "Colaboración", "Source code"
-      ]
-    },
-    {
-      "name": "GitHub",
-      "level": "Advanced",
-      "keywords": [
-        "Version control", "Collaboration", "Source code", "Git"
-      ]
-    },
-    {
-      "name": "Next.js",
-      "level": "Advanced",
-      "keywords": [
-        "Web development", "Frontend", "React Framework", "SSR", "Static Generation"
-      ]
-    },
-    {
-      "name": "React",
-      "level": "Advanced",
-      "keywords": [
-        "Web development", "Frontend", "JavaScript Library", "UI"
-      ]
+      "institution": "Federal University of Itajubá",
+      "area": "Computer Science",
+      "studyType": "Bachelor",
+      "startDate": "2018-01",
+      "endDate": "2021-12"
     }
   ],
-  "languages": [
+  "publications": [
     {
-      "language": "Spanish",
-      "fluency": "Native speaker"
+    "name": "A Speech Emotion Recognition Approach Using Discrete Wavelet Transform and Deep Learning Techniques in a Brazilian Portuguese Corpus",
+    "publisher": "Revista De Informática Teórica E Aplicada",
+    "releaseDate": "2025-08",
+    "url": "https://seer.ufrgs.br/index.php/rita/article/view/143123",
+    "authors": ["Vieira, R. G.", "Macedo, A. A."],
+    "doi": "https://doi.org/10.22456/2175-2745.143123"
     },
     {
-      "language": "English",
-      "fluency": "Advanced"
+    "name": "Environmental Monitoring with Low-Processing Embedded AI through Sound Event Classification",
+    "publisher": "Journal of the Brazilian Computer Society",
+    "releaseDate": "2025-08",
+    "url": "https://journals-sol.sbc.org.br/index.php/jbcs/article/view/4210",
+    "authors": ["Junqueira, B. F.", "Vieira, R. G.", "Alves, E. C.", "Karaziack, B. B.", "dos Santos, M. V."],
+    "doi": "https://doi.org/10.5753/jbcs.2025.4210"
+    },
+    {
+    "name": "Unsupervised Clustering for Internal Combustion Engines Health Monitoring",
+    "publisher": "Blucher",
+    "releaseDate": "2024-08",
+    "url": "https://pdf.blucher.com.br/engineeringproceedings/simea2024/PAP32.pdf",
+    "authors": ["Junqueira, B. F.", "Vieira, R. G.", "Karaziack, B. B.", "Pinto, I. J. P.", "Freitas, I. J. V."],
+    "doi": "https://doi.org/10.5151/simea2024-PAP32"
     }
   ],
   "interests": [{
-    "name": "Wildlife",
+    "name": "Research Interests",
     "keywords": [
-      "Ferrets",
-      "Unicorns"
+      "Natural Language Processing",
+      "Deep Learning",
+      "Machine Learning",
+      "MLOps",
+      "Artificial Intelligence",
+      "Data Science",
+      "Software Engineering"
     ]
-  }],
-  "references": [{
-    "name": "Jane Doe",
-    "reference": "Reference…"
   }],
   "projects": [
     {
-      "name": "mars.codes",
-      "isActive": true,
-      "description": "Interactive story with programming challenges to travel to Mars",
-      "highlights": [
-        "Choose your own adventure",
-        "In progress"
-      ],
-      "url": "https://mars.codes"
+      "name": "Multiagent Architecture for YouTube Short Creation",
+      "isActive": false,
+      "isNew": true,
+      "description": "A multi-agent pipeline that automates the creation of YouTube Shorts from a single topic: it generates video ideas, writes and validates scripts, produces voiceover with ElevenLabs, creates thumbnails and scene images with OpenAI, assembles the video with MoviePy, and generates SEO metadata.",
+      "highlights": ["Agent", "Multiagent", "Python", "Agentic AI", "YouTube Shorts"],
+      "github": "https://github.com/rafaelgreca/multiagent-youtube"
     },
     {
-      "name": "AdventJS",
-      "isActive": true,
-      "description": "JavaScript programming challenges for every day of December until Christmas",
-      "highlights": [
-        "+1 million visits",
-        "Multilanguage",
-        "JavaScript & TypeScript"
-      ],
-      "url": "https://advent.js/dev"
+      "name": "End-to-end MLOps Project",
+      "isActive": false,
+      "description": "The purpose of this project's design, development, and structure is to create an end-to-end Machine Learning Operations (MLOps) lifecycle to classify an individual's level of obesity based on their physical characteristics and eating habits.",
+      "highlights": ["Machine Learning", "MLOps", "Python", "Obesity Level Classification", "Multiclass Classification", "End-to-end"],
+      "github": "https://github.com/rafaelgreca/e2e-mlops-project"
     },
     {
-      "name": "Codember",
-      "isActive": true,
-      "description": "Interactive programming game with challenges and secrets",
-      "highlights": [
-        "+2000 active users",
-        "Challenges for any language"
-      ],
-      "url": "https://codember.dev"
+      "name": "ScratchML",
+      "isActive": false,
+      "description": "A Python library called ScratchML was created to build the most fundamental Machine Learning models from scratch (using only Numpy), emphasizing producing user-friendly, straightforward, and easy-to-use implementations for novices and enthusiasts.",
+      "highlights": ["Machine Learning", "Deep Learning", "Scratch", "Algorithms", "Python"],
+      "github": "https://github.com/rafaelgreca/scratchml"
     },
     {
-      "name": "codi.link",
-      "isActive": true,
-      "description": "Playground of HTML, CSS and JavaScript code for sharing",
-      "highlights": [
-        "100k monthly visit",
-        "Developed by the community"
-      ],
-      "url": "https://codi.link",
-      "github": "https://github.com/midudev/codi.link"
+      "name": "Speech Emotion Recognition using Deep Learning and Discrete Wavelet Transform",
+      "isActive": false,
+      "description": "A deep learning solution using Convolutional Neural Networks and Wavelet Transform to tackle the Speech Emotion Recognition task. Repository dedicated to the developed solution for the end-of-course work of the University of São Paulo's Master in Business Administration (MBA) in Artificial Intelligence and Big Data program.",
+      "highlights": ["NLP","Speech Emotion Recognition", "Python", "Wavelet Transform", "Deep Learning", "PyTorch"],
+      "github": "https://github.com/rafaelgreca/ser-wavele"
     },
     {
-      "name": "Pruebas Técnicas",
-      "isActive": true,
-      "description": "List of technical tests of companies to practice programming",
-      "highlights": [
-        "100% free",
-        "+500 community solutions"
-      ],
-      "url": "https://pruebastecnicas.com",
-      "github": "https://github.com/midudev/pruebas-tecnicas"
+      "name": "Voxseg PyTorch",
+      "isActive": false,
+      "description": "The non-official Voice Activity Detection (VAD) Voxseg model implementation in PyTorch. Voxseg is a Python library for voice activity detection (VAD) for speech/non-speech segmentation.",
+      "highlights": ["NLP","Voice Activity Detection", "Python", "PyTorch", "Deep Learning"],
+      "github": "https://github.com/rafaelgreca/voxseg-pytorch"
     },
     {
-      "name": "miduConf",
-      "description": "Streaming programming conference for the Spanish-speaking community with top talks",
-      "highlights": [
-        "+15k tickets handed over",
-        "+50k live viewers"
-      ],
-      "url": "https://miduconf.com"
+      "name": "Classification of Hate Speech Tweets using Deep Learning Models (Portuguese Only)",
+      "isActive": false,
+      "description": "Comparison of deep learning models' (Convolutional Neural Networks and LSTM) performance in classifying English tweets containing hate speech. Repository dedicated to the developed solution for the end-of-course work of the Federal University of Itajubá's Bachelor in Computer Science.",
+      "highlights": ["NLP","Hate Speech", "Text Classification", "Python", "Keras", "Deep Learning"],
+      "github": "https://github.com/rafaelgreca/tfg"
     }
   ]
 }

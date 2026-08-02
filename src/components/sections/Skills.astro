@@ -34,23 +34,51 @@ const SKILLS_ICONS: Record<string, any> = {
   Kotlin,
   Flutter,
 }
+
+const hasCategories = skills.some(s => s.category)
+
+const grouped = skills.reduce((acc, skill) => {
+  const cat = skill.category ?? ""
+  ;(acc[cat] ??= []).push(skill)
+  return acc
+}, {} as Record<string, typeof skills>)
+
+const categoryEntries = Object.entries(grouped)
 ---
 
-<Section title="Habilidades">
-  <ul>
-    {
-      skills.map(({ name }) => {
+<Section title="Skills">
+  {hasCategories ? (
+    <div class="categories">
+      {categoryEntries.map(([category, categorySkills]) => (
+        <div class="category-group">
+          {category && <h3 class="category-label">{category}</h3>}
+          <ul>
+            {categorySkills.map(({ name }) => {
+              const iconName = name === "Next.js" ? "Next" : name
+              const Icon = SKILLS_ICONS[iconName]
+              return (
+                <li>
+                  {Icon && <Icon />} <span>{name}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <ul>
+      {skills.map(({ name }) => {
         const iconName = name === "Next.js" ? "Next" : name
         const Icon = SKILLS_ICONS[iconName]
-
         return (
           <li>
             {Icon && <Icon />} <span>{name}</span>
           </li>
         )
-      })
-    }
-  </ul>
+      })}
+    </ul>
+  )}
 </Section>
 
 <style>
@@ -62,13 +90,35 @@ const SKILLS_ICONS: Record<string, any> = {
 
   li {
     align-items: center;
-    background: #eee;
+    background: var(--bg-subtle);
     border-radius: 6px;
-    color: black;
+    color: var(--text-primary);
     display: flex;
     font-size: 0.8rem;
     font-weight: 500;
     gap: 4px;
     padding: 0.2rem 0.6rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .categories {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .category-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .category-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
   }
 </style>

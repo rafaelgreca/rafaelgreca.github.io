@@ -11,14 +11,22 @@ const { image, summary, url } = basics
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>{title}</title>
     <meta name="description" content={summary} />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href={image} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
@@ -39,16 +47,53 @@ const { image, summary, url } = basics
 </html>
 
 <style is:global>
+  :root {
+    --bg: #ffffff;
+    --bg-card: #f8fafc;
+    --bg-subtle: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --icon: #64748b;
+    --accent-green: rgb(0, 188, 47);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --icon: #94a3b8;
+      --accent-green: rgb(0, 188, 47);
+    }
+  }
+
   html {
     font-family:
-      Menlo,
-      Monaco,
-      Lucida Console,
-      "Courier New",
-      Courier,
-      monospace;
-    background: #fff;
-    letter-spacing: -0.025rem;
+      "Inter",
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    letter-spacing: -0.015rem;
+    color-scheme: light dark;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
 
   body,
@@ -79,23 +124,23 @@ const { image, summary, url } = basics
   h4 {
     margin: 0;
     font-family:
+      "Inter",
+      ui-sans-serif,
       system-ui,
       -apple-system,
       BlinkMacSystemFont,
       "Segoe UI",
       Roboto,
-      Oxygen,
-      Ubuntu,
-      Cantarell,
-      "Open Sans",
       "Helvetica Neue",
+      Arial,
       sans-serif;
+    color: var(--text-primary);
   }
 
   p {
-    color: #666;
-    font-size: 0.9rem;
-    line-height: 1.5;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
     margin: 0;
     text-wrap: pretty;
   }

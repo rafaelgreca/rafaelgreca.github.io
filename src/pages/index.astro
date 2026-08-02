@@ -6,21 +6,21 @@ import Education from "@/components/sections/Education.astro"
 import Experience from "@/components/sections/Experience.astro"
 import Hero from "@/components/sections/Hero.astro"
 import Projects from "@/components/sections/Projects.astro"
-import Skills from "@/components/sections/Skills.astro"
+import Publications from "@/components/sections/Publications.astro"
 import KeyboardManager from "@/components/KeyboardManager.astro"
 
 import { basics } from "@cv"
 const { name, label } = basics
 ---
 
-<Layout title={`Portafolio de ${name} - ${label}`}>
+<Layout title={`${name} — Portfolio`}>
   <main>
     <Hero />
     <About />
     <Experience />
     <Education />
     <Projects />
-    <Skills />
+    <Publications />
   </main>
 
   <KeyboardManager />

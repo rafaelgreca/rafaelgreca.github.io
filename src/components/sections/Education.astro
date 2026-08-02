@@ -1,31 +1,41 @@
 ---
 import Section from "../Section.astro"
-
 import { education } from "@cv"
+
+function formatDate(dateStr: string): string {
+  const parts = dateStr.split('-')
+  const year = parseInt(parts[0])
+  const month = parts[1] ? parseInt(parts[1]) - 1 : 0
+  return new Date(year, month, 1).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+  })
+}
 ---
 
-<Section title="Educación">
+<Section title="Education">
   <ul>
     {
-      education.map(({ institution, startDate, endDate, area }) => {
-        const startYear = new Date(startDate).getFullYear()
-        const endYear =
-          endDate != null ? new Date(endDate).getFullYear() : "Actual"
-        const years = `${startYear} - ${endYear}`
+      education.map(({ institution, startDate, endDate, area, studyType }) => {
+        const startFormatted = formatDate(startDate)
+        const endFormatted = endDate != null ? formatDate(endDate) : "Present"
+        const years = `${startFormatted} - ${endFormatted}`
 
         return (
           <li>
             <article>
               <header>
-                <div>
+                <div class="info-col">
                   <h3>{institution}</h3>
                 </div>
 
-                <time>{years}</time>
+                <div class="date-col">
+                  <time>{years}</time>
+                </div>
               </header>
 
               <footer>
-                <p>{area}</p>
+                <p><span class="study-type">{studyType}</span> in {area}</p>
               </footer>
             </article>
           </li>
@@ -43,26 +53,33 @@ import { education } from "@cv"
   }
 
   article h3 {
-    font-weight: 500;
-    color: #111;
+    font-weight: 700;
+    color: var(--text-primary);
   }
 
   header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
     margin-bottom: 4px;
   }
 
-  time {
-    color: #555;
-    font-size: 0.85rem;
-    min-width: 102px;
+  .info-col {
+    flex: 1;
+    min-width: 0;
   }
 
-  @media (width <= 700px) {
-    time {
-      text-align: right;
-    }
+  .date-col {
+    min-width: 170px;
+    text-align: right;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .study-type {
+    font-weight: 600;
+    color: var(--text-secondary);
   }
 </style>

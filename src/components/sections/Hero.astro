@@ -41,7 +41,7 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
           email && (
             <a
               href={`mailto:${email}`}
-              title={`Enviar un correo electrónico a ${name} al correo ${email}`}
+              title={`Send email to ${name} at ${email}`}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -53,7 +53,7 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
           phone && (
             <a
               href={`tel:${phone}`}
-              title={`Llamar por teléfono a ${name} al número ${phone}`}
+              title={`Call ${name} at ${phone}`}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -68,7 +68,7 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
             return (
               <a
                 href={url}
-                title={`Visitar el perfil de ${name} en ${network}`}
+                title={`Visit ${name}'s ${network} profile`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -103,10 +103,11 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
 
   h1 {
     font-size: 2rem;
+    font-weight: 700;
   }
 
   h2 {
-    color: #444;
+    color: var(--text-secondary);
     font-weight: 500;
     font-size: 1.1rem;
     text-wrap: balance;
@@ -120,16 +121,16 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
   }
 
   span {
-    color: #666;
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     gap: 0.25rem;
     font-size: 0.85rem;
-    letter-spacing: -0.05rem;
+    letter-spacing: -0.03rem;
   }
 
   footer {
-    color: #555;
+    color: var(--text-muted);
     font-size: 0.65rem;
     display: flex;
     gap: 4px;
@@ -137,11 +138,11 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
   }
 
   footer a {
-    color: #777;
+    color: var(--icon);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #eee;
+    border: 1px solid var(--border);
     padding: 4px;
     height: 32px;
     width: 32px;
@@ -150,8 +151,8 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
   }
 
   footer a:hover {
-    background: #eee;
-    border: 1px solid #ddd;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
   }
 
   @media (width <= 700px) {
