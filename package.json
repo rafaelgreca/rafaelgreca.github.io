@@ -1,5 +1,5 @@
 {
-  "name": "minimalist-portfolio-json",
+  "name": "rgrecav",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -10,10 +10,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "0.4.1",
+    "@astrojs/check": "0.9.12",
     "astro": "^7.1.6",
     "hotkeypad": "0.1.0",
-    "typescript": "5.3.3"
+    "typescript": "5.9.3"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
