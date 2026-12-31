@@ -2,7 +2,7 @@
 import "hotkeypad/reset.css"
 import "hotkeypad/index.css"
 import { basics } from "@cv"
-import { CV_PDF, hasCvPdf } from "@/lib/site"
+import { CV_FILENAME, CV_PDF, hasCvPdf } from "@/lib/site"
 
 const { profiles, email } = basics
 
@@ -20,7 +20,7 @@ const ICONS = {
 // Serializable command data; handlers are attached in the browser script below.
 const commands = [
   ...(hasCvPdf
-    ? [{ id: "cv", title: "Download CV", icon: ICONS.download, hotkey: "ctrl+S", section: "Actions", action: "download", value: CV_PDF }]
+    ? [{ id: "cv", title: "Download CV", icon: ICONS.download, hotkey: "ctrl+S", section: "Actions", action: "download", value: CV_PDF, filename: CV_FILENAME }]
     : []),
   ...(email
     ? [{ id: "email", title: "Copy email address", icon: ICONS.copy, hotkey: "ctrl+E", section: "Actions", action: "copy", value: email }]
@@ -52,16 +52,17 @@ const commands = [
     section: string
     action: "download" | "copy" | "theme" | "print" | "open"
     value: string
+    filename?: string
   }
 
   const hotkeypad = new HotKeyPad()
   const commands = JSON.parse(hotkeypad.instance.getAttribute("data-info") ?? "[]") as Command[]
 
-  const handlers: Record<Command["action"], (value: string) => void> = {
-    download: (value) => {
+  const handlers: Record<Command["action"], (value: string, filename?: string) => void> = {
+    download: (value, filename) => {
       const a = document.createElement("a")
       a.href = value
-      a.download = ""
+      a.download = filename ?? ""
       a.click()
     },
     copy: (value) => navigator.clipboard?.writeText(value),
@@ -71,9 +72,9 @@ const commands = [
   }
 
   hotkeypad.setCommands(
-    commands.map(({ action, value, ...command }) => ({
+    commands.map(({ action, value, filename, ...command }) => ({
       ...command,
-      handler: () => handlers[action](value),
+      handler: () => handlers[action](value, filename),
     }))
   )
 
