@@ -1,7 +1,7 @@
 ---
 import Section from "../Section.astro"
 import { basics, publications } from "@cv"
-import { formatDate, year } from "@/lib/date"
+import { year } from "@/lib/date"
 
 // Authors are written "Surname, I. N." — match the owner's surname to bold it.
 const surname = basics.name.trim().split(/\s+/).at(-1) ?? ""
@@ -28,7 +28,7 @@ const isOwner = (author: string) => author.split(",")[0].trim() === surname
                 ))}
               </p>
             )}
-            <p class="venue">{[publisher, formatDate(releaseDate)].filter(Boolean).join(" · ")}</p>
+            {publisher && <p class="venue">{publisher}</p>}
             <div class="links no-print">
               <a href={url} target="_blank" rel="noopener noreferrer">PDF ↗</a>
               {doi && <a href={doi} target="_blank" rel="noopener noreferrer">DOI ↗</a>}

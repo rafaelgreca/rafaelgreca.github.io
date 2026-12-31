@@ -142,7 +142,7 @@ const printInfo = [email, phone, linkedInUrl].filter(Boolean).join(" • ")
     inset: 0;
     border-radius: 50%;
     background: var(--accent);
-    animation: ping 2.4s ease-out infinite;
+    animation: ping 2.4s ease-out 4;
   }
 
   @keyframes ping {
@@ -176,26 +176,18 @@ const printInfo = [email, phone, linkedInUrl].filter(Boolean).join(" • ")
     object-fit: cover;
     width: 132px;
     height: 132px;
-    border-radius: 18px;
+    border-radius: var(--radius-lg);
   }
 
   @media (width <= 640px) {
     .container {
       flex-direction: column-reverse;
+      align-items: flex-start;
       gap: 20px;
-    }
-
-    .info {
-      align-items: center;
-      text-align: center;
     }
 
     h1 {
       font-size: 1.9rem;
-    }
-
-    .cta {
-      justify-content: center;
     }
 
     img {

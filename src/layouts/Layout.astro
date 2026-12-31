@@ -105,6 +105,7 @@ const showNotes = (await getNotes()).length > 0
     --column: 680px;
     --gutter: 24px;
     --radius: 10px;
+    --radius-lg: 14px;
     --nav-height: 52px;
 
     color-scheme: light;
@@ -134,7 +135,7 @@ const showNotes = (await getNotes()).length > 0
 
   html {
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.6;
     letter-spacing: -0.005em;
     background: var(--bg);
@@ -432,6 +433,8 @@ const showNotes = (await getNotes()).length > 0
   @media (width <= 640px) {
     :root {
       --gutter: 18px;
+      /* Nav gets a second row with the section links. */
+      --nav-height: 92px;
     }
 
     main {

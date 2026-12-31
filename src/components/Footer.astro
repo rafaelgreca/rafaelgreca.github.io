@@ -1,11 +1,13 @@
 ---
 import { basics } from "@cv"
 
-const year = new Date().getFullYear()
+const now = new Date()
+const year = now.getFullYear()
+const updated = now.toLocaleDateString("en-US", { month: "short", year: "numeric" })
 ---
 
 <footer class="no-print">
-  <span>© {year} {basics.name}</span>
+  <span>© {year} {basics.name} · Last updated {updated}</span>
   <button type="button" class="palette-hint" data-open-palette>
     Press <kbd data-mod-key>Ctrl</kbd> <kbd>K</kbd> for shortcuts
   </button>

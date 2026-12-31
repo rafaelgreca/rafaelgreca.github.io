@@ -76,14 +76,27 @@ const links = [
     .map((link) => document.getElementById(link.hash.slice(1)))
     .filter((el): el is HTMLElement => el !== null)
 
+  // On mobile the links scroll sideways; keep the active one visible without moving the page.
+  const linkRow = document.querySelector<HTMLElement>(".nav nav")
+  const keepInView = (link: HTMLAnchorElement) => {
+    if (!linkRow || linkRow.scrollWidth <= linkRow.clientWidth) return
+    const left = link.offsetLeft - linkRow.offsetLeft
+    const right = left + link.offsetWidth
+    if (left < linkRow.scrollLeft || right > linkRow.scrollLeft + linkRow.clientWidth) {
+      linkRow.scrollTo({ left: left - 24 })
+    }
+  }
+
   if (targets.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
           for (const link of navLinks) {
-            if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location")
-            else link.removeAttribute("aria-current")
+            if (link.hash === `#${entry.target.id}`) {
+              link.setAttribute("aria-current", "location")
+              keepInView(link)
+            } else link.removeAttribute("aria-current")
           }
         }
       },
@@ -138,6 +151,11 @@ const links = [
     color: var(--text-primary);
   }
 
+  nav a[aria-current] {
+    text-decoration: underline 2px var(--accent);
+    text-underline-offset: 6px;
+  }
+
   .actions {
     display: flex;
     gap: 8px;
@@ -155,8 +173,35 @@ const links = [
   }
 
   @media (width <= 640px) {
+    .nav-inner {
+      height: auto;
+      flex-wrap: wrap;
+      row-gap: 2px;
+      padding-top: 10px;
+    }
+
+    /* Section links move to a second row that scrolls sideways. */
     nav {
+      order: 3;
+      flex-basis: 100%;
+      margin: 0 calc(-1 * var(--gutter));
+      padding: 0 var(--gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
       display: none;
+    }
+
+    nav ul {
+      gap: 18px;
+      white-space: nowrap;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 8px 0 10px;
     }
 
     .long {

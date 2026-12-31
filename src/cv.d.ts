@@ -73,6 +73,8 @@ export interface SkillGroup {
 export interface Language {
   language: string
   fluency: string
+  /** Optional proof of level, e.g. "TOEFL iBT 99/120". */
+  certificate?: string
 }
 
 export interface Certificate {
