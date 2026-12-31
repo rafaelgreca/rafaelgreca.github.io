@@ -34,7 +34,7 @@ The copy is Rafael's own writing and must sound like a person, not marketing. Wh
 
 ## Build and deploy
 
-- Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml` (`withastro/action`, pnpm 9.1.1, Node 22).
+- Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml` (`withastro/action`, pnpm 9.1.1, Node 24).
 - Use pnpm only. `pnpm-lock.yaml` is the only lockfile.
 - `pnpm-workspace.yaml` stays gitignored, because the config pnpm ≥10 writes breaks the CI's pnpm 9.
 - If pnpm isn't installed globally, run it as `corepack pnpm@9.1.1 <cmd>`.
