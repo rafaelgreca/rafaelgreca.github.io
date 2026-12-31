@@ -6,7 +6,7 @@ Rafael Greca Vieira's portfolio: one Astro page for landing Machine Learning Eng
 
 - Every word on the site comes from `cv.json` (JSON Resume-style; types in `src/cv.d.ts`). Components only render it.
 - Each section renders only when its data is non-empty, so adding or removing data is how a section appears or disappears. Keep that pattern for any new section.
-- In work highlights, numbers like `21%`, `4x` or `83% precision` are bolded automatically at build time (`src/lib/highlight.ts`). Keep `cv.json` as plain text.
+- In work highlights, wrap a metric and what it measures in `**double asterisks**` to bold it (`**reduced false positives by 21%**`, not just `21%`). Rendered by `src/lib/highlight.ts`. That's the only markup allowed; everything else in `cv.json` stays plain text. Bold one or two phrases per bullet at most, and leave bullets without a metric unbolded.
 - Only the first 3 highlights of each job are visible; the rest go behind "Show more". Their order in `cv.json` is the priority.
 
 ## Voice: keep the owner's words

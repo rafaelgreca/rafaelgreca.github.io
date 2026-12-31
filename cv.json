@@ -44,11 +44,12 @@
       "location": "Curitiba, Paraná, Brazil",
       "workType": "Remote",
       "highlights": [
-        "Developed an LLM-based solution to identify clients’ products in call transcripts, together with key indicators such as sentiment analysis and adherence, and built a dashboard to highlight key insights about sellers and products.",
-        "Used LLM- and NLP-based techniques to analyze thousands of sales meetings and statistical methods to validate hypotheses, obtaining important signals about leads and client interactions throughout deals. This work is the core of the company’s new product, called SignalGraph, which is currently under development.",
-        "Used prompt engineering with the OpenAI API and manual validation to support data labeling and validation, ensuring high-quality datasets for training ML models.",
-        "Assisted members of the data team and internal teams in solving data analysis problems and provided guidance during the team’s development and restructuring.",
-        "Currently leading and developing a new end-to-end project focused on creating synthetic data from sales calls (the core solution of the company’s new product), serving as a mentor and solo data scientist while delegating tasks to a multidisciplinary team."
+        "Led an end-to-end project to anonymize PII in call transcripts with NLP (**F1-score of 80%**). It processes **tens of thousands of calls a day** and supports LGPD (Brazil’s GDPR) compliance.",
+        "Analyzed **thousands of sales meetings** with LLMs, NLP, and statistical tests to find patterns linked to higher win rates. The findings were used to build SignalGraph, a core backend solution.",
+        "Developed an LLM-based solution to identify products, sentiment, product fit, and adoption in call transcripts, and built a dashboard used by clients and the internal CS and Sales teams.",
+        "Helped build and maintain an in-house data lake (Meltano, Postgres, and Hetzner) that replaced Databricks and **cut costs by R$30k per month**.",
+        "Labeled data manually and with LLMs (OpenAI API), and reviewed the results to create reliable datasets for training ML models.",
+        "Helped restructure and develop the data team, contributed to the creation of its KPIs, and supported the CS and Sales teams with data analysis requests."
       ]
     },
     {
@@ -60,8 +61,8 @@
       "location": "Curitiba, Paraná, Brazil",
       "workType": "Remote",
       "highlights": [
-        "Reduced false positives by 21% and improved accuracy by 14% in an e-commerce classifier model using a tree-based algorithm and a streamlined data pipeline with PySpark, cutting processing time and memory usage by 33%.",
-        "Created a Python/AWS model with Scikit-learn to match LinkedIn profiles to CNPJs (Brazilian company registration numbers), achieving 83% precision, reducing manual effort, and improving a core product.",
+        "**Reduced false positives by 21%** and **improved accuracy by 14%** in an e-commerce classifier model using a tree-based algorithm and a streamlined data pipeline with PySpark, **cutting processing time and memory usage by 33%**.",
+        "Created a Python/AWS model with Scikit-learn to match LinkedIn profiles to CNPJs (Brazilian company registration numbers), achieving **83% precision**, reducing manual effort, and improving a core product.",
         "Built a machine learning model using Python, AWS, and Scikit-learn to categorize e-commerce websites into relevant segments, helping a client identify new leads and connect with potential customers.",
         "Used prompt engineering with the OpenAI API to support data labeling and validation, ensuring high-quality datasets for training ML models.",
         "Served as tech lead for an intern, providing 1:1 mentorship, teaching core data science and AI concepts, guiding model development, and aligning work with business objectives.",
@@ -77,7 +78,7 @@
       "location": "Campinas, São Paulo, Brazil",
       "workType": "Remote",
       "highlights": [
-        "Improved a voice activity detection system, increasing accuracy by over 20% and reducing false positives by 12%, which improved the performance of the company’s speech recognition product.",
+        "Improved a voice activity detection system, **increasing accuracy by over 20%** and **reducing false positives by 12%**, which improved the performance of the company’s speech recognition product.",
         "Developed a supervised sentiment analysis model using a combination of artificial neural networks and a tree-based classifier, enabling actionable insights into user satisfaction with client products.",
         "Engineered a tree-based text classification model to analyze product reviews, providing insights to guide client business decisions.",
         "Designed an unsupervised clustering model to monitor internal combustion engine conditions and detect early failures. The results were published at an international automotive engineering symposium (SIMEA 2024).",
@@ -97,8 +98,8 @@
       "workType": "Remote",
       "highlights": [
         "Built new machine learning and deep learning models for NLP tasks, such as sentiment analysis, clustering, and topic classification, enabling performance insights for client chatbots.",
-        "Improved data processing speed and memory efficiency by more than 4x by redesigning the data acquisition and preprocessing pipeline using multiprocessing and simplified functions.",
-        "Increased customer engagement by more than 15% by improving the company’s communication channel recommendation algorithm through a statistical, rule-based approach.",
+        "**Improved data processing speed and memory efficiency by more than 4x** by redesigning the data acquisition and preprocessing pipeline using multiprocessing and simplified functions.",
+        "**Increased customer engagement by more than 15%** by improving the company’s communication channel recommendation algorithm through a statistical, rule-based approach.",
         "Delivered data visualizations and analytics reports that supported the curation team in data-driven business decision-making."
       ]
     }

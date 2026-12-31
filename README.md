@@ -9,7 +9,7 @@ Everything on the page comes from [`cv.json`](./cv.json):
 | What | Where in `cv.json` |
 | --- | --- |
 | Name, title, photo, summary, availability banner | `basics` |
-| Work experience | `work` (the first 3 `highlights` per job are visible; the rest go behind "Show more") |
+| Work experience | `work` (the first 3 `highlights` per job are visible; the rest go behind "Show more". Wrap a metric and its context in `**…**` to bold it) |
 | Skills, languages, certifications | `skills`, `languages`, `certificates` |
 | Projects and publications | `projects`, `publications` |
 
