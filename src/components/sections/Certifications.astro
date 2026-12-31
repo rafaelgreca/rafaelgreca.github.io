@@ -7,13 +7,13 @@ import { formatDate } from "@/lib/date"
 {certificates.length > 0 && (
   <Section title="Certifications" id="certifications">
     <ul class="rows">
-      {certificates.map(({ name, issuer, date, url }) => (
+      {certificates.map(({ name, issuer, date, url, summary }) => (
         <li>
           <div>
             <h3>
               {url ? <a class="link-title" href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a> : name}
             </h3>
-            <p>{issuer}</p>
+            <p>{summary ? `${issuer} · ${summary}` : issuer}</p>
           </div>
           <span class="aside">{formatDate(date)}</span>
         </li>

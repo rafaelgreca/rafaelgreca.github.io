@@ -80,6 +80,8 @@ export interface Certificate {
   issuer: string
   date: DateStr
   url?: string
+  /** Optional detail, e.g. a score. */
+  summary?: string
 }
 
 export interface Publication {

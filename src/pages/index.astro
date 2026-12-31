@@ -13,7 +13,7 @@ import Publications from "@/components/sections/Publications.astro"
 import Skills from "@/components/sections/Skills.astro"
 import Notes from "@/components/sections/Notes.astro"
 
-import { basics, certificates, education, interests, languages } from "@cv"
+import { basics, education, interests, languages } from "@cv"
 
 const person = {
   "@context": "https://schema.org",
@@ -44,31 +44,9 @@ const person = {
   <Projects />
   <Publications />
   <Education />
-  {(certificates.length > 0 || languages.length > 0) && (
-    <div class="pair">
-      <Certifications />
-      <Languages />
-    </div>
-  )}
+  <Certifications />
+  <Languages />
   <Notes />
   <Contact />
 </Layout>
 
-<style>
-  .pair {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 52px 40px;
-    margin-bottom: 64px;
-  }
-
-  .pair > :global(section) {
-    margin-bottom: 0;
-  }
-
-  @media (width <= 640px) {
-    .pair {
-      margin-bottom: 52px;
-    }
-  }
-</style>

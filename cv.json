@@ -158,7 +158,44 @@
       "fluency": "Beginner (A1)"
     }
   ],
-  "certificates": [],
+  "certificates": [
+    {
+      "name": "PyTorch for Deep Learning Specialization",
+      "issuer": "Coursera",
+      "date": "2025-12"
+    },
+    {
+      "name": "TOEFL iBT",
+      "issuer": "ETS",
+      "date": "2025-09",
+      "summary": "99/120 (Reading 25, Listening 26, Speaking 23, Writing 25)"
+    },
+    {
+      "name": "AWS Certified AI Practitioner",
+      "issuer": "AWS",
+      "date": "2025-03"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "AWS",
+      "date": "2025-02"
+    },
+    {
+      "name": "Scikit-learn Associate Practitioner Certification",
+      "issuer": "Probabl",
+      "date": "2025-02"
+    },
+    {
+      "name": "Machine Learning Specialization",
+      "issuer": "Coursera",
+      "date": "2024-06"
+    },
+    {
+      "name": "Machine Learning Engineering for Production (MLOps) Specialization",
+      "issuer": "Coursera",
+      "date": "2023-01"
+    }
+  ],
   "publications": [
     {
       "name": "A Speech Emotion Recognition Approach Using Discrete Wavelet Transform and Deep Learning Techniques in a Brazilian Portuguese Corpus",
