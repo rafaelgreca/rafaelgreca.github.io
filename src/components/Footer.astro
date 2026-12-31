@@ -1,0 +1,54 @@
+---
+import { basics } from "@cv"
+
+const year = new Date().getFullYear()
+---
+
+<footer class="no-print">
+  <span>© {year} {basics.name}</span>
+  <button type="button" class="palette-hint" data-open-palette>
+    Press <kbd data-mod-key>Ctrl</kbd> <kbd>K</kbd> for shortcuts
+  </button>
+</footer>
+
+<script>
+  if (/Mac|iPhone|iPad/.test(navigator.userAgent)) {
+    document.querySelectorAll("[data-mod-key]").forEach((el) => (el.textContent = "⌘"))
+  }
+</script>
+
+<style>
+  footer {
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 24px var(--gutter) 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font: 400 0.72rem/1.5 var(--font-mono);
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .palette-hint {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .palette-hint:hover {
+    color: var(--text-primary);
+  }
+
+  /* Touch devices have no keyboard shortcuts. */
+  @media (hover: none) {
+    .palette-hint {
+      display: none;
+    }
+  }
+</style>

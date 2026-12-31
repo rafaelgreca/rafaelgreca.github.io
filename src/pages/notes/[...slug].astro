@@ -1,0 +1,177 @@
+---
+// One route for both /notes/ (the list) and /notes/<post>/.
+// With no visible notes, getStaticPaths returns nothing, so no /notes pages exist at all.
+import { render } from "astro:content"
+import Layout from "@/layouts/Layout.astro"
+import NoteList from "@/components/NoteList.astro"
+import { basics } from "@cv"
+import { formatNoteDate, getNotes, readingTime, type Note } from "@/lib/notes"
+
+export async function getStaticPaths() {
+  const notes = await getNotes()
+  if (notes.length === 0) return []
+  return [
+    { params: { slug: undefined }, props: { note: undefined } },
+    ...notes.map((note) => ({ params: { slug: note.id }, props: { note } })),
+  ]
+}
+
+interface Props {
+  note?: Note
+}
+
+const { note } = Astro.props
+const notes = note ? [] : await getNotes()
+const rendered = note ? await render(note) : undefined
+const Content = rendered?.Content
+---
+
+{note && Content ? (
+  <Layout title={`${note.data.title} — ${basics.name}`} description={note.data.description}>
+    <article class="post">
+      <a class="back" href="/notes/">← All notes</a>
+      <header>
+        <h1>{note.data.title}</h1>
+        <p class="meta">
+          <time datetime={note.data.date.toISOString()}>{formatNoteDate(note.data.date)}</time>
+          {" · "}
+          {readingTime(note.body)}
+          {note.data.draft && " · Draft (only visible in dev)"}
+        </p>
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+  </Layout>
+) : (
+  <Layout title={`Notes — ${basics.name}`} description={`Notes by ${basics.name} on machine learning, NLP and the projects I work on.`}>
+    <header class="page-head">
+      <h1>Notes</h1>
+      <p>Short write-ups on machine learning, NLP and the projects I work on.</p>
+    </header>
+    <NoteList notes={notes} />
+  </Layout>
+)}
+
+<style>
+  .page-head,
+  .post header {
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .page-head p {
+    margin-top: 6px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 22px;
+    font: 400 0.76rem/1 var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .back:hover {
+    color: var(--text-primary);
+  }
+
+  .meta {
+    margin-top: 10px;
+    font: 400 0.76rem/1.4 var(--font-mono);
+  }
+
+  .post {
+    margin-bottom: 64px;
+  }
+
+  /* Markdown body */
+  .prose {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose :global(:where(p, ul, ol, pre, blockquote, figure, table)) {
+    margin: 0 0 1.1em;
+  }
+
+  .prose :global(p) {
+    color: inherit;
+  }
+
+  .prose :global(:where(h2, h3)) {
+    margin: 1.8em 0 0.5em;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .prose :global(h2) {
+    font-size: 1.25rem;
+  }
+
+  .prose :global(h3) {
+    font-size: 1.05rem;
+  }
+
+  .prose :global(:where(ul, ol)) {
+    padding-left: 1.3em;
+  }
+
+  .prose :global(ul) {
+    list-style: disc;
+  }
+
+  .prose :global(ol) {
+    list-style: decimal;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.3em;
+  }
+
+  .prose :global(a) {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(blockquote) {
+    padding-left: 1em;
+    border-left: 3px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+
+  .prose :global(:not(pre) > code) {
+    font: 0.88em var(--font-mono);
+    background: var(--bg-subtle);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+
+  .prose :global(pre) {
+    font: 0.82rem/1.6 var(--font-mono);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2em 0;
+  }
+</style>

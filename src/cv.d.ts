@@ -1,16 +1,19 @@
 export interface CV {
   basics: Basics
   work: Array<Work>
-  volunteer?: Array<Volunteer>
   education: Array<Education>
-  awards?: Array<Awards>
-  certificates?: Array<Certificates>
-  publications: Array<Publications>
-  interests: Array<Interests>
-  projects: Array<Projects>
+  skills?: Array<SkillGroup>
+  languages?: Array<Language>
+  certificates?: Array<Certificate>
+  publications: Array<Publication>
+  interests: Array<Interest>
+  projects: Array<Project>
 }
 
-interface Basics {
+/** "YYYY-MM" or "YYYY" */
+export type DateStr = string
+
+export interface Basics {
   name: string
   label: string
   image: string
@@ -18,12 +21,14 @@ interface Basics {
   phone: string
   url: string
   summary: string
+  /** Shown as the banner in the hero. */
+  availability?: string
   hobbies?: Array<string>
   location: Location
-  profiles: Array<Profiles>
+  profiles: Array<Profile>
 }
 
-interface Location {
+export interface Location {
   address: string
   postalCode: string
   city: string
@@ -31,61 +36,25 @@ interface Location {
   region: string
 }
 
-interface Profiles {
+export interface Profile {
   network: string
   username: string
   url: string
 }
 
-interface Work {
+export interface Work {
   name: string
   position: string
   url: string
   startDate: DateStr
   endDate: DateStr | null
   summary?: string
-  highlights: Highlight
+  highlights?: Array<string>
   location?: string
   workType?: string
 }
 
-type DateStr = string
-
-interface Volunteer {
-  organization: string
-  position: string
-  url: string
-  startDate: DateStr
-  endDate: DateStr
-  summary: string
-  highlights: Highlight
-}
-
-interface Awards {
-  title: string
-  date: string
-  awarder: string
-  summary: string
-}
-
-interface Certificates {
-  name: string,
-  date: DateStr,
-  issuer: string,
-  url: string
-}
-
-interface Publications {
-  name: string
-  publisher?: string
-  releaseDate: DateStr
-  url: string
-  doi?: string
-  summary: string
-  authors?: Array<string>
-}
-
-interface Education {
+export interface Education {
   institution: string
   url?: string
   area: string
@@ -96,19 +65,50 @@ interface Education {
   courses?: Array<string>
 }
 
-interface Projects {
+export interface SkillGroup {
+  category: string
+  keywords: Array<string>
+}
+
+export interface Language {
+  language: string
+  fluency: string
+}
+
+export interface Certificate {
+  name: string
+  issuer: string
+  date: DateStr
+  url?: string
+  /** Optional detail, e.g. a score. */
+  summary?: string
+}
+
+export interface Publication {
+  name: string
+  publisher?: string
+  releaseDate: DateStr
+  url: string
+  doi?: string
+  /** Link to the code repository behind the paper. */
+  code?: string
+  summary?: string
+  authors?: Array<string>
+}
+
+export interface Project {
   name: string
   isActive: boolean
   isNew?: boolean
   description: string
-  highlights: Highlight
+  highlights: Array<string>
   url?: string
   github?: string
+  /** Link to the related paper. */
+  paper?: string
 }
 
-interface Interests {
+export interface Interest {
   name: string
   keywords: Array<string>
 }
-
-type Highlight = Array<String>

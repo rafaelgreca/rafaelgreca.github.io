@@ -1,13 +1,30 @@
 ---
+import "@fontsource/ibm-plex-sans/latin-400.css"
+import "@fontsource/ibm-plex-sans/latin-400-italic.css"
+import "@fontsource/ibm-plex-sans/latin-500.css"
+import "@fontsource/ibm-plex-sans/latin-600.css"
+import "@fontsource/ibm-plex-sans/latin-700.css"
+import "@fontsource/ibm-plex-mono/latin-400.css"
+import "@fontsource/ibm-plex-mono/latin-500.css"
+
+import Nav from "@/components/Nav.astro"
+import Footer from "@/components/Footer.astro"
+import KeyboardManager from "@/components/KeyboardManager.astro"
 import { basics } from "@cv"
+import { getNotes } from "@/lib/notes"
 
 interface Props {
   title: string
+  description?: string
+  /** Structured data (schema.org) for search engines. */
+  jsonLd?: Record<string, unknown>
+  noindex?: boolean
 }
 
-const { title } = Astro.props
-
-const { image, summary, url } = basics
+const { title, description = basics.summary, jsonLd, noindex = false } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site ?? basics.url).href
+const ogImage = new URL("/og.png", Astro.site ?? basics.url).href
+const showNotes = (await getNotes()).length > 0
 ---
 
 <!doctype html>
@@ -15,85 +32,116 @@ const { image, summary, url } = basics
   <head>
     <meta charset="UTF-8" />
     <title>{title}</title>
-    <meta name="description" content={summary} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/png" href="/icon.png" />
-    <link rel="preload" as="image" href={image} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/icon.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {noindex && <meta name="robots" content="noindex" />}
 
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={summary} />
-    <meta property="og:image" content="" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${basics.name} — ${basics.label}`} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="twitter:domain" content={url.split("//")[1] ?? ''} />
-    <meta property="twitter:url" content={url} />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={summary} />
-    <meta name="twitter:image" content="" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
+
+    <!-- Runs before first paint so the saved theme never flashes. -->
+    <script is:inline>
+      (() => {
+        let stored = null
+        try {
+          stored = localStorage.getItem("theme")
+        } catch {}
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches
+        const theme = stored ?? (dark ? "dark" : "light")
+        document.documentElement.dataset.theme = theme
+        // Browser UI colour (mobile address bar) follows the theme; Nav.astro updates it on toggle.
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b0f17" : "#ffffff"
+      })()
+    </script>
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Nav showNotes={showNotes} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+    <KeyboardManager />
   </body>
 </html>
 
 <style is:global>
   :root {
     --bg: #ffffff;
-    --bg-card: #f8fafc;
-    --bg-subtle: #f1f5f9;
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --icon: #64748b;
-    --accent-green: rgb(0, 188, 47);
+    --bg-card: #f7f8fa;
+    --bg-subtle: #f0f2f5;
+    --text-primary: #0b1220;
+    --text-secondary: #364152;
+    --text-muted: #636c7d;
+    --border: #e6e8ec;
+    --border-strong: #cfd4dc;
+    --accent: #0b7a6f;
+    --accent-soft: #e3f3f1;
+    --accent-ink: #075e55;
+
+    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --column: 680px;
+    --gutter: 24px;
+    --radius: 10px;
+    --nav-height: 52px;
+
+    color-scheme: light;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f172a;
-      --bg-card: #1e293b;
-      --bg-subtle: #1e293b;
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
-      --border-strong: #334155;
-      --icon: #94a3b8;
-      --accent-green: rgb(0, 188, 47);
-    }
+  :root[data-theme="dark"] {
+    --bg: #0b0f17;
+    --bg-card: #111723;
+    --bg-subtle: #161d2a;
+    --text-primary: #e9edf3;
+    --text-secondary: #bcc5d2;
+    --text-muted: #8b95a6;
+    --border: #1d2533;
+    --border-strong: #2c3647;
+    --accent: #43cfbd;
+    --accent-soft: rgba(67, 207, 189, 0.12);
+    --accent-ink: #7fe3d6;
+
+    color-scheme: dark;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
 
   html {
-    font-family:
-      "Inter",
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      Roboto,
-      "Helvetica Neue",
-      Arial,
-      sans-serif;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
     background: var(--bg);
     color: var(--text-primary);
-    letter-spacing: -0.015rem;
-    color-scheme: light dark;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 16px);
+    -webkit-text-size-adjust: 100%;
   }
 
   body,
@@ -102,7 +150,14 @@ const { image, summary, url } = basics
     padding: 0;
   }
 
+  main {
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 56px var(--gutter) 24px;
+  }
+
   a {
+    color: inherit;
     text-decoration: none;
   }
 
@@ -112,45 +167,303 @@ const { image, summary, url } = basics
     padding: 0;
   }
 
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
   h1,
   h2,
   h3,
   h4 {
     margin: 0;
-    font-family:
-      "Inter",
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      Roboto,
-      "Helvetica Neue",
-      Arial,
-      sans-serif;
     color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
   }
 
   p {
     color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.6;
     margin: 0;
     text-wrap: pretty;
   }
+
+  strong {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -48px;
+    z-index: 20;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--text-primary);
+    color: var(--bg);
+    font-size: 0.85rem;
+  }
+
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  /* ---------- shared UI pieces ---------- */
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    background: var(--bg-subtle);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 2px 9px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1;
+    color: var(--text-muted);
+    background: var(--bg-subtle);
+    padding: 4px 6px;
+    border-radius: 4px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font: 500 0.8rem/1 var(--font-sans);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    background: var(--bg);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-subtle);
+  }
+
+  .btn-primary {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    opacity: 0.88;
+  }
+
+  .btn-sm {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-muted);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.76rem;
+    font-weight: 500;
+  }
+
+  .links a {
+    padding-block: 4px;
+    color: var(--text-secondary);
+  }
+
+  .links a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .link-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Simple "title / detail ........ date" rows (Education, Certifications, Languages). */
+  .rows > li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .rows > li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .rows h3 {
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+
+  .rows p {
+    font-size: 0.85rem;
+  }
+
+  .rows .aside {
+    font: 400 0.76rem/1.4 var(--font-mono);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  @media (width <= 640px) {
+    .rows:not(.rows-inline) > li {
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+
+  kbd {
+    font: 500 0.68rem/1 var(--font-mono);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 2px 5px;
+    color: var(--text-secondary);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Code blocks in notes: Shiki renders both themes; switch with the site theme. */
+  :root[data-theme="dark"] .astro-code,
+  :root[data-theme="dark"] .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+
+  /* Command palette (hotkeypad) follows the site theme. */
+  html #hotkeypad {
+    --hotkeypad-bg-kbd: var(--bg-subtle);
+    --hotkeypad-bg-backdrop: var(--bg);
+    --hotkeypad-bg-container: var(--bg);
+    --hotkeypad-bg-item-hover: var(--bg-subtle);
+    --hotkeypad-border-container: var(--border);
+    --hotkeypad-border-container-hover: var(--border-strong);
+    --hotkeypad-fg-muted: var(--text-secondary);
+    --hotkeypad-font-mono: var(--font-mono);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (width <= 640px) {
+    :root {
+      --gutter: 18px;
+    }
+
+    main {
+      padding-top: 36px;
+    }
+  }
+
+  /* ---------- print: a clean one-page CV ---------- */
 
   .print {
     display: none !important;
   }
 
   @media print {
-    .no-print {
+    :root {
+      --bg: #fff;
+      --text-muted: #444;
+      --text-secondary: #222;
+    }
+
+    html {
+      font-size: 12px;
+    }
+
+    main {
+      padding: 0;
+      max-width: none;
+    }
+
+    .no-print,
+    .skip-link,
+    astro-dev-toolbar {
       display: none !important;
     }
 
@@ -158,11 +471,8 @@ const { image, summary, url } = basics
       display: block !important;
     }
 
-    astro-dev-toolbar {
-      display: none !important;
-    }
-
-    article {
+    article,
+    li {
       break-inside: avoid;
     }
   }

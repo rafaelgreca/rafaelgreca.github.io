@@ -1,145 +1,100 @@
 ---
 import Section from "../Section.astro"
-import { publications } from "@cv"
+import { basics, publications } from "@cv"
+import { formatDate, year } from "@/lib/date"
 
-function formatDate(dateStr: string): string {
-  const parts = dateStr.split('-')
-  const year = parseInt(parts[0])
-  const month = parts[1] ? parseInt(parts[1]) - 1 : 0
-  return new Date(year, month, 1).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-  })
-}
+// Authors are written "Surname, I. N." — match the owner's surname to bold it.
+const surname = basics.name.trim().split(/\s+/).at(-1) ?? ""
+const isOwner = (author: string) => author.split(",")[0].trim() === surname
 ---
 
-<Section title="Publications">
-  <ul>
-    {
-      publications.map(({ name, publisher, releaseDate, url, doi, summary, authors }) => {
-        const formattedDate = formatDate(releaseDate)
-        const venue = [publisher, formattedDate].filter(Boolean).join(" — ")
-
-        return (
-          <li>
-            <article>
-              <h3>{name}</h3>
-
-              {authors && authors.length > 0 && (
-                <p class="authors">{authors.join("; ")}</p>
-              )}
-
-              <div class="meta">
-                {venue && <span class="venue">{venue}</span>}
-                <div class="buttons">
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="pub-btn"
-                    title={`Read PDF: ${name}`}
-                  >
-                    PDF ↗
-                  </a>
-                  {doi && (
-                    <a
-                      href={doi}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="pub-btn"
-                      title={`DOI: ${name}`}
-                    >
-                      DOI ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          </li>
-        )
-      })
-    }
-  </ul>
-</Section>
+{publications.length > 0 && (
+  <Section title="Publications" id="publications">
+    <ul class="list">
+      {publications.map(({ name, publisher, releaseDate, url, doi, code, authors = [] }) => (
+        <li>
+          <span class="year">{year(releaseDate)}</span>
+          <article>
+            <h3>
+              <a class="link-title" href={doi ?? url} target="_blank" rel="noopener noreferrer">{name}</a>
+            </h3>
+            {authors.length > 0 && (
+              <p class="authors">
+                {authors.map((author, i) => (
+                  <>
+                    {isOwner(author) ? <strong>{author}</strong> : author}
+                    {i < authors.length - 1 && "; "}
+                  </>
+                ))}
+              </p>
+            )}
+            <p class="venue">{[publisher, formatDate(releaseDate)].filter(Boolean).join(" · ")}</p>
+            <div class="links no-print">
+              <a href={url} target="_blank" rel="noopener noreferrer">PDF ↗</a>
+              {doi && <a href={doi} target="_blank" rel="noopener noreferrer">DOI ↗</a>}
+              {code && <a href={code} target="_blank" rel="noopener noreferrer">Code ↗</a>}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
 
 <style>
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+  .list > li {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
   }
 
-  article {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--border);
+  .list > li:first-child {
+    border-top: 0;
+    padding-top: 0;
   }
 
-  ul li:last-child article {
-    border-bottom: none;
-    padding-bottom: 0;
+  .year {
+    font: 500 0.78rem/1.6 var(--font-mono);
+    color: var(--text-muted);
   }
 
   h3 {
+    font-size: 0.93rem;
     font-weight: 600;
-    font-size: 0.975rem;
-    color: var(--text-primary);
     line-height: 1.4;
   }
 
   .authors {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin: 0;
+    font-size: 0.8rem;
     font-style: italic;
-    line-height: 1.5;
+    margin-top: 4px;
   }
 
-  .meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 2px;
+  .authors strong {
+    color: var(--text-secondary);
   }
 
   .venue {
-    font-size: 0.82rem;
-    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 2px;
   }
 
-  .buttons {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
+  .links {
+    margin-top: 8px;
   }
 
-  .pub-btn {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.2rem 0.55rem;
-    white-space: nowrap;
-    transition: all 0.2s ease;
+  @media (width <= 640px) {
+    .list > li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
   }
 
-  .pub-btn:hover {
-    background: var(--border);
-    border-color: var(--border-strong);
-    color: var(--text-primary);
-  }
-
-  @media (width <= 700px) {
-    .meta {
-      flex-wrap: wrap;
-      gap: 8px;
+  @media print {
+    .list > li {
+      padding: 8px 0;
     }
   }
 </style>

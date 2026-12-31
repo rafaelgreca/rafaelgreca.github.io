@@ -1,0 +1,74 @@
+---
+import { formatNoteDate, type Note } from "@/lib/notes"
+
+interface Props {
+  notes: Array<Note>
+}
+
+const { notes } = Astro.props
+---
+
+<ul class="notes">
+  {notes.map(({ id, data }) => (
+    <li>
+      <time datetime={data.date.toISOString()}>{formatNoteDate(data.date)}</time>
+      <div>
+        <h3>
+          <a class="link-title" href={`/notes/${id}/`}>{data.title}</a>
+          {data.draft && <span class="draft">Draft</span>}
+        </h3>
+        <p>{data.description}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  li {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  time {
+    font: 400 0.74rem/1.4 var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  p {
+    font-size: 0.84rem;
+    margin-top: 2px;
+  }
+
+  .draft {
+    margin-left: 8px;
+    font: 500 0.6rem/1 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+    padding: 2px 5px;
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+
+  @media (width <= 640px) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

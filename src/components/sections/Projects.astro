@@ -1,69 +1,56 @@
 ---
-import GitHub from "@/icons/GitHub.astro"
 import Section from "../Section.astro"
-
 import { projects } from "@cv"
 ---
 
-<Section title="Selected Projects">
-  <ul>
-    {
-      projects.map(
-        ({ url, description, highlights, name, isActive, isNew, github }) => {
-          return (
-            <li>
-              <article>
-                <header>
-                  <h3>
-                    <a href={url} target="_blank" title={`View project ${name}`}>
-                      {name}
-                    </a>
-                    {isNew && <span class="badge-new">New</span>}
-                    {isActive && <span class="dot">•</span>}
-                    {github && (
-                      <a
-                        class="github-code-link"
-                        href={github}
-                        target="_blank"
-                        title={`View source code for ${name}`}
-                      >
-                        <GitHub />
-                      </a>
-                    )}
-                  </h3>
-                  <p>{description}</p>
-                </header>
-                <footer>
-                  {highlights.map((highlight) => {
-                    return <span>{highlight}</span>
-                  })}
-                </footer>
-              </article>
-            </li>
-          )
-        }
+<Section title="Selected Projects" id="projects">
+  <ul class="grid">
+    {projects.map(({ name, description, highlights, url, github, paper, isNew, isActive }) => {
+      const href = url ?? github
+      return (
+        <li>
+          <article>
+            <h3>
+              {href ? (
+                <a class="link-title" href={href} target="_blank" rel="noopener noreferrer">{name}</a>
+              ) : name}
+              {isNew && <span class="badge">New</span>}
+              {isActive && <span class="badge">Active</span>}
+            </h3>
+            <p>{description}</p>
+            <ul class="tags">
+              {highlights.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+            {(github || url || paper) && (
+              <div class="links no-print">
+                {github && <a href={github} target="_blank" rel="noopener noreferrer">Code ↗</a>}
+                {url && url !== github && <a href={url} target="_blank" rel="noopener noreferrer">Website ↗</a>}
+                {paper && <a href={paper} target="_blank" rel="noopener noreferrer">Paper ↗</a>}
+              </div>
+            )}
+          </article>
+        </li>
       )
-    }
+    })}
   </ul>
 </Section>
 
 <style>
-  ul {
+  .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-inline: -16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   article {
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    gap: 16px;
     display: flex;
     flex-direction: column;
-    padding: 16px;
+    gap: 10px;
     height: 100%;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
     transition: border-color 0.2s ease;
   }
 
@@ -71,98 +58,53 @@ import { projects } from "@cv"
     border-color: var(--border-strong);
   }
 
-  article header {
+  h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  p {
     flex: 1;
+    font-size: 0.82rem;
+    line-height: 1.5;
   }
 
-  article h3 {
-    margin-bottom: 4px;
-  }
-
-  article a {
-    color: var(--text-primary);
-  }
-
-  article a:hover {
-    text-decoration: underline;
-  }
-
-  article p {
-    font-size: 0.8rem;
-    line-height: 1.4;
-    margin-bottom: 4px;
-  }
-
-  .dot {
-    color: var(--accent-green);
-    animation-name: flicker;
-    animation-duration: 3s;
-    animation-timing-function: ease-in;
-    animation-iteration-count: infinite;
-  }
-
-  .badge-new {
-    display: inline-block;
-    font-size: 0.6rem;
-    font-weight: 700;
+  .badge {
+    font: 500 0.62rem/1 var(--font-mono);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #fff;
-    background: #3b82f6;
+    letter-spacing: 0.08em;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    padding: 4px 6px;
     border-radius: 4px;
-    padding: 0.1rem 0.4rem;
-    vertical-align: middle;
-    margin-left: 4px;
-    line-height: 1.4;
+    white-space: nowrap;
   }
 
-  footer {
+  .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    font-size: 0.6rem;
   }
 
-  footer span {
-    border-radius: 6px;
-    background: var(--bg-subtle);
-    color: var(--text-secondary);
-    font-size: 0.7rem;
-    font-weight: 500;
-    padding: 0.2rem 0.6rem;
-  }
-
-  .github-code-link {
-    margin-left: 5px;
-  }
-
-  @keyframes flicker {
-    0% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.25;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-
-  @media (width <= 700px) {
-    ul {
-      margin-inline: 0px;
-    }
-
-    article {
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      padding: 16px;
+  @media (width <= 640px) {
+    .grid {
+      grid-template-columns: 1fr;
     }
   }
 
   @media print {
-    .dot {
-      animation-name: none;
+    .grid {
+      gap: 8px;
+    }
+
+    article {
+      padding: 10px;
+      background: none;
     }
   }
 </style>

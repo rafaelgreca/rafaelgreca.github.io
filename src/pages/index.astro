@@ -2,40 +2,51 @@
 import Layout from "@/layouts/Layout.astro"
 
 import About from "@/components/sections/About.astro"
+import Certifications from "@/components/sections/Certifications.astro"
+import Contact from "@/components/sections/Contact.astro"
 import Education from "@/components/sections/Education.astro"
 import Experience from "@/components/sections/Experience.astro"
 import Hero from "@/components/sections/Hero.astro"
+import Languages from "@/components/sections/Languages.astro"
 import Projects from "@/components/sections/Projects.astro"
 import Publications from "@/components/sections/Publications.astro"
-import KeyboardManager from "@/components/KeyboardManager.astro"
+import Skills from "@/components/sections/Skills.astro"
+import Notes from "@/components/sections/Notes.astro"
 
-import { basics } from "@cv"
-const { name, label } = basics
+import { basics, education, interests, languages } from "@cv"
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: basics.name,
+  jobTitle: basics.label,
+  description: basics.summary,
+  url: basics.url,
+  image: new URL(basics.image, basics.url).href,
+  email: basics.email ? `mailto:${basics.email}` : undefined,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: basics.location.city,
+    addressCountry: basics.location.countryCode,
+  },
+  sameAs: basics.profiles.map(({ url }) => url),
+  alumniOf: education.map(({ institution }) => ({ "@type": "CollegeOrUniversity", name: institution })),
+  knowsAbout: interests.flatMap(({ keywords }) => keywords),
+  knowsLanguage: languages.map(({ language }) => language),
+}
 ---
 
-<Layout title={`${name} — Portfolio`}>
-  <main>
-    <Hero />
-    <About />
-    <Experience />
-    <Education />
-    <Projects />
-    <Publications />
-  </main>
-
-  <KeyboardManager />
+<Layout title={`${basics.name} — ${basics.label}`} description={basics.availability ?? basics.summary} jsonLd={person}>
+  <Hero />
+  <About />
+  <Skills />
+  <Experience />
+  <Projects />
+  <Publications />
+  <Education />
+  <Certifications />
+  <Languages />
+  <Notes />
+  <Contact />
 </Layout>
 
-<style>
-  main {
-    padding: 4rem;
-    margin: auto;
-    width: 100%;
-  }
-
-  @media (width <= 700px) {
-    main {
-      padding: 2rem;
-    }
-  }
-</style>
