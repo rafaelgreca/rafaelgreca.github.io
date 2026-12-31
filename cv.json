@@ -206,7 +206,8 @@
     },
     {
       "language": "English",
-      "fluency": "Advanced (C1)"
+      "fluency": "Advanced (C1)",
+      "certificate": "TOEFL iBT 99/120"
     },
     {
       "language": "Italian",
@@ -221,12 +222,6 @@
       "url": "https://www.coursera.org/account/accomplishments/professional-cert/WS2W4C196HPF"
     },
     {
-      "name": "TOEFL iBT",
-      "issuer": "ETS",
-      "date": "2025-09",
-      "summary": "99/120 (Reading 25, Listening 26, Speaking 23, Writing 25)"
-    },
-    {
       "name": "AWS Certified AI Practitioner",
       "issuer": "AWS",
       "date": "2025-03",
@@ -239,7 +234,7 @@
       "url": "https://www.credly.com/badges/a99a6c72-68e5-4bc1-ad83-90b93c1a3e20"
     },
     {
-      "name": "Scikit-learn Associate Practitioner Certification",
+      "name": "Scikit-learn Associate Practitioner",
       "issuer": "Probabl",
       "date": "2025-02",
       "url": "https://www.credly.com/badges/2b8ad12b-529c-45ae-9925-fee9e6d10ed7"
@@ -251,7 +246,7 @@
       "url": "https://www.coursera.org/account/accomplishments/specialization/DB6BTGFJ7W6E"
     },
     {
-      "name": "Machine Learning Engineering for Production (MLOps) Specialization",
+      "name": "MLOps Specialization",
       "issuer": "Coursera",
       "date": "2023-01",
       "url": "https://www.coursera.org/account/accomplishments/specialization/H839XGEQGR6R"

@@ -6,10 +6,10 @@ import { languages } from "@cv"
 {languages.length > 0 && (
   <Section title="Languages" id="languages">
     <ul class="rows rows-inline">
-      {languages.map(({ language, fluency }) => (
+      {languages.map(({ language, fluency, certificate }) => (
         <li>
           <h3>{language}</h3>
-          <span class="aside">{fluency}</span>
+          <span class="aside">{[fluency, certificate].filter(Boolean).join(" · ")}</span>
         </li>
       ))}
     </ul>

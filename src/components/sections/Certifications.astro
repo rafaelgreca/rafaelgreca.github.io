@@ -11,13 +11,24 @@ import { formatDate } from "@/lib/date"
         <li>
           <div>
             <h3>
-              {url ? <a class="link-title" href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a> : name}
+              {url ? (
+                <a class="link-title" href={url} target="_blank" rel="noopener noreferrer">
+                  {name} <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              ) : name}
             </h3>
-            <p>{summary ? `${issuer} · ${summary}` : issuer}</p>
+            {summary && <p>{summary}</p>}
           </div>
-          <span class="aside">{formatDate(date)}</span>
+          <span class="aside">{issuer} · {formatDate(date)}</span>
         </li>
       ))}
     </ul>
   </Section>
 )}
+
+<style>
+  .arrow {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+</style>
