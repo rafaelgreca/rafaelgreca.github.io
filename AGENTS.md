@@ -18,7 +18,7 @@ The copy is Rafael's own writing and must sound like a person, not marketing. Wh
 - Tokens (colours, fonts, radius) live in `:root` / `[data-theme="dark"]` in `src/layouts/Layout.astro`, the single source of truth. Components use the tokens, never raw colours.
 - One teal accent (`--accent`, `--accent-soft`, `--accent-ink`), used only for availability, the current role, links on hover and focus.
 - Fonts: IBM Plex Sans for text, IBM Plex Mono for dates, labels and section headings.
-- Layout: one centred column of `--column` width (720px) with the `Section.astro` wrapper.
+- Layout: one centred column of `--column` width (680px) with the `Section.astro` wrapper.
 - Before adding a new visual pattern, reuse an existing one: chips (`.chip`), rows (Education), cards (Projects), buttons (`.btn`).
 - Quality floor for every change: visible focus rings, `prefers-reduced-motion`, AA contrast in both themes, works at 390px width, and print (`window.print()` from the command palette) still gives a clean CV.
 - For a full UI audit, fetch and apply https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md
