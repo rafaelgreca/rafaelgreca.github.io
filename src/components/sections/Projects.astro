@@ -7,6 +7,13 @@ import { projects } from "@cv"
   <ul class="grid">
     {projects.map(({ name, description, highlights, url, github, paper, isNew, isActive }) => {
       const href = url ?? github
+      const links = [
+        { label: "Code", href: github },
+        { label: "Website", href: url !== github ? url : undefined },
+        { label: "Paper", href: paper },
+      ].filter((link): link is { label: string; href: string } => Boolean(link.href))
+      // A single link that goes where the title already goes adds nothing.
+      const showLinks = !(links.length === 1 && links[0].href === href)
       return (
         <li>
           <article>
@@ -21,11 +28,9 @@ import { projects } from "@cv"
             <ul class="tags">
               {highlights.map((tag) => <li class="tag">{tag}</li>)}
             </ul>
-            {(github || url || paper) && (
+            {showLinks && links.length > 0 && (
               <div class="links no-print">
-                {github && <a href={github} target="_blank" rel="noopener noreferrer">Code ↗</a>}
-                {url && url !== github && <a href={url} target="_blank" rel="noopener noreferrer">Website ↗</a>}
-                {paper && <a href={paper} target="_blank" rel="noopener noreferrer">Paper ↗</a>}
+                {links.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
               </div>
             )}
           </article>
@@ -43,6 +48,7 @@ import { projects } from "@cv"
   }
 
   article {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -66,6 +72,28 @@ import { projects } from "@cv"
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.35;
+  }
+
+  /* The title link covers the whole card; the extra links sit above it. */
+  .link-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  .link-title:focus-visible {
+    outline: none;
+  }
+
+  .link-title:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .links {
+    position: relative;
+    z-index: 1;
   }
 
   p {

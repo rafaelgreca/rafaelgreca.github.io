@@ -134,57 +134,41 @@
         "Pandas",
         "NumPy",
         "PySpark",
+        "Databricks",
         "Matplotlib",
-        "Seaborn",
-        "SciPy",
-        "Plotly",
-        "Folium",
-        "Databricks"
+        "Plotly"
       ]
     },
     {
       "category": "Machine Learning (ML)",
       "keywords": [
         "Scikit-learn",
-        "XGBoost",
-        "LightGBM",
-        "Keras",
-        "TensorFlow",
         "PyTorch",
-        "Optuna",
-        "Speech & audio"
+        "TensorFlow",
+        "Keras",
+        "XGBoost",
+        "LightGBM"
       ]
     },
     {
       "category": "Natural Language Processing (NLP)",
       "keywords": [
+        "Hugging Face",
         "Transformers",
+        "BERT",
         "spaCy",
         "NLTK",
-        "Gensim",
-        "BERT",
-        "Word2Vec",
-        "GloVe",
-        "Hugging Face",
-        "Spark ML"
+        "Gensim"
       ]
     },
     {
       "category": "MLOps",
       "keywords": [
         "FastAPI",
-        "Streamlit",
-        "Flask",
         "Docker",
         "MLflow",
         "AWS",
-        "Git",
         "CI/CD (GitHub Actions)",
-        "Pydantic",
-        "PyTest",
-        "Unittest",
-        "Loguru",
-        "Evidently AI",
         "Terraform"
       ]
     },
@@ -315,11 +299,10 @@
       "isNew": true,
       "description": "A multi-agent pipeline that automates the creation of YouTube Shorts from a single topic: it generates video ideas, writes and validates scripts, produces voiceover with ElevenLabs, creates thumbnails and scene images with OpenAI, assembles the video with MoviePy, and generates SEO metadata.",
       "highlights": [
-        "Agent",
-        "Multiagent",
-        "Python",
         "Agentic AI",
-        "YouTube Shorts"
+        "Multi-agent",
+        "OpenAI API",
+        "ElevenLabs"
       ],
       "github": "https://github.com/rafaelgreca/multiagent-youtube"
     },
@@ -328,12 +311,10 @@
       "isActive": false,
       "description": "An end-to-end Machine Learning Operations (MLOps) lifecycle, designed and developed to classify a person's obesity level based on their physical characteristics and eating habits.",
       "highlights": [
-        "Machine Learning",
         "MLOps",
-        "Python",
-        "Obesity Level Classification",
+        "Machine Learning",
         "Multiclass Classification",
-        "End-to-end"
+        "Obesity Level Classification"
       ],
       "github": "https://github.com/rafaelgreca/e2e-mlops-project"
     },
@@ -342,11 +323,10 @@
       "isActive": false,
       "description": "ScratchML is a Python library that implements the most fundamental Machine Learning models from scratch (using only NumPy), focusing on user-friendly, straightforward, and easy-to-use implementations for beginners and enthusiasts.",
       "highlights": [
+        "NumPy",
         "Machine Learning",
         "Deep Learning",
-        "Scratch",
-        "Algorithms",
-        "Python"
+        "Algorithms"
       ],
       "github": "https://github.com/rafaelgreca/scratchml"
     },
@@ -355,9 +335,7 @@
       "isActive": false,
       "description": "A deep learning solution using Convolutional Neural Networks and the Wavelet Transform to tackle Speech Emotion Recognition. This repository contains the solution developed for my final project in the University of São Paulo's MBA in Artificial Intelligence and Big Data.",
       "highlights": [
-        "NLP",
         "Speech Emotion Recognition",
-        "Python",
         "Wavelet Transform",
         "Deep Learning",
         "PyTorch"
@@ -370,11 +348,9 @@
       "isActive": false,
       "description": "An unofficial PyTorch implementation of the Voxseg Voice Activity Detection (VAD) model. Voxseg is a Python library for voice activity detection, used for speech/non-speech segmentation.",
       "highlights": [
-        "NLP",
         "Voice Activity Detection",
-        "Python",
-        "PyTorch",
-        "Deep Learning"
+        "Deep Learning",
+        "PyTorch"
       ],
       "github": "https://github.com/rafaelgreca/voxseg-pytorch"
     },
@@ -384,11 +360,9 @@
       "description": "A comparison of deep learning models (Convolutional Neural Networks and LSTM) for classifying tweets containing hate speech. This repository (in Portuguese) contains the solution developed for my final project in the Federal University of Itajubá's Bachelor's in Computer Science.",
       "highlights": [
         "NLP",
-        "Hate Speech",
         "Text Classification",
-        "Python",
-        "Keras",
-        "Deep Learning"
+        "Hate Speech",
+        "Keras"
       ],
       "github": "https://github.com/rafaelgreca/tfg"
     }
