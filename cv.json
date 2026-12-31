@@ -42,7 +42,14 @@
       "startDate": "2026-03",
       "endDate": null,
       "location": "Curitiba, Paraná, Brazil",
-      "workType": "Remote"
+      "workType": "Remote",
+      "highlights": [
+        "Developed an LLM-based solution to identify clients’ products in call transcripts, together with key indicators such as sentiment analysis and adherence, and built a dashboard to highlight key insights about sellers and products.",
+        "Used LLM- and NLP-based techniques to analyze thousands of sales meetings and statistical methods to validate hypotheses, obtaining important signals about leads and client interactions throughout deals. This work is the core of the company’s new product, called SignalGraph, which is currently under development.",
+        "Used prompt engineering with the OpenAI API and manual validation to support data labeling and validation, ensuring high-quality datasets for training ML models.",
+        "Assisted members of the data team and internal teams in solving data analysis problems and provided guidance during the team’s development and restructuring.",
+        "Currently leading and developing a new end-to-end project focused on creating synthetic data from sales calls (the core solution of the company’s new product), serving as a mentor and solo data scientist while delegating tasks to a multidisciplinary team."
+      ]
     },
     {
       "name": "Driva",
