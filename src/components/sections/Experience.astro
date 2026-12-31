@@ -239,5 +239,15 @@ const VISIBLE_HIGHLIGHTS = 3
     .job {
       padding-bottom: 14px;
     }
+
+    /* Long roles may split across pages; keep each header with its first lines. */
+    .job,
+    .job article {
+      break-inside: auto;
+    }
+
+    header {
+      break-after: avoid;
+    }
   }
 </style>

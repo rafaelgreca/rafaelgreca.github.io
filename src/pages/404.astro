@@ -1,0 +1,36 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import { basics } from "@cv"
+---
+
+<Layout title={`Page not found — ${basics.name}`} noindex>
+  <section class="not-found">
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or has moved.</p>
+    <a class="btn btn-primary" href="/">Back to the home page</a>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    padding: 64px 0 96px;
+  }
+
+  .code {
+    font: 500 0.8rem/1 var(--font-mono);
+    letter-spacing: 0.1em;
+    color: var(--accent-ink);
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-top: 12px;
+  }
+
+  p:not(.code) {
+    margin: 8px 0 24px;
+  }
+</style>

@@ -12,10 +12,30 @@ import Projects from "@/components/sections/Projects.astro"
 import Publications from "@/components/sections/Publications.astro"
 import Skills from "@/components/sections/Skills.astro"
 
-import { basics, certificates, languages } from "@cv"
+import { basics, certificates, education, interests, languages } from "@cv"
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: basics.name,
+  jobTitle: basics.label,
+  description: basics.summary,
+  url: basics.url,
+  image: new URL(basics.image, basics.url).href,
+  email: basics.email ? `mailto:${basics.email}` : undefined,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: basics.location.city,
+    addressCountry: basics.location.countryCode,
+  },
+  sameAs: basics.profiles.map(({ url }) => url),
+  alumniOf: education.map(({ institution }) => ({ "@type": "CollegeOrUniversity", name: institution })),
+  knowsAbout: interests.flatMap(({ keywords }) => keywords),
+  knowsLanguage: languages.map(({ language }) => language),
+}
 ---
 
-<Layout title={`${basics.name} — ${basics.label}`}>
+<Layout title={`${basics.name} — ${basics.label}`} jsonLd={person}>
   <Hero />
   <About />
   <Skills />
