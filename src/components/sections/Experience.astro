@@ -1,133 +1,243 @@
 ---
 import Section from "../Section.astro"
-import { formatDate } from "@/lib/date"
 import { work } from "@cv"
+import { duration, formatDate } from "@/lib/date"
+import { emphasizeMetrics } from "@/lib/highlight"
+
+const VISIBLE_HIGHLIGHTS = 3
 ---
 
-<Section title="Work Experience">
-  <ul>
-    {
-      work.map(
-        ({ name, startDate, endDate, position, highlights, url, location, workType }) => {
-          const startFormatted = formatDate(startDate)
-          const endFormatted = endDate != null ? formatDate(endDate) : "Present"
-          const meta = [location, workType].filter(Boolean).join(" · ")
+<Section title="Work Experience" id="experience">
+  <ol class="timeline">
+    {work.map(({ name, url, position, startDate, endDate, location, workType, highlights = [] }) => {
+      const meta = [location, workType].filter(Boolean).join(" · ")
+      const visible = highlights.slice(0, VISIBLE_HIGHLIGHTS)
+      const hidden = highlights.slice(VISIBLE_HIGHLIGHTS)
 
-          return (
-            <li>
-              <article>
-                <header>
-                  <div class="info-col">
-                    <h3>
-                      <a href={url} title={`View ${name}`} target="_blank">
-                        {name}
-                      </a>
-                    </h3>
-                    <h4>{position}</h4>
-                    {meta && <p class="meta">{meta}</p>}
-                  </div>
+      return (
+        <li class:list={["job", { current: endDate == null }]}>
+          <article>
+            <header>
+              <div>
+                <h3>
+                  {url ? (
+                    <a class="link-title" href={url} target="_blank" rel="noopener noreferrer">
+                      {name} <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                  ) : name}
+                </h3>
+                <p class="position">{position}</p>
+                {meta && <p class="meta">{meta}</p>}
+              </div>
+              <p class="when">
+                <time datetime={startDate}>{formatDate(startDate)}</time>
+                {" — "}
+                {endDate ? <time datetime={endDate}>{formatDate(endDate)}</time> : "Present"}
+                <small>{duration(startDate, endDate)}</small>
+              </p>
+            </header>
 
-                  <div class="date-col">
-                    <time datetime={startDate}>{startFormatted}</time>
-                    {" - "}
-                    <time datetime={endDate ?? undefined}>{endFormatted}</time>
-                  </div>
-                </header>
+            {visible.length > 0 && (
+              <ul class="highlights">
+                {visible.map((item) => (
+                  <li>{emphasizeMetrics(item).map((s) => (s.strong ? <strong>{s.text}</strong> : s.text))}</li>
+                ))}
+              </ul>
+            )}
 
-                {highlights && highlights.length > 0 && (
-                  <ul class="highlights">
-                    {highlights.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            </li>
-          )
-        }
+            {hidden.length > 0 && (
+              <details class="more">
+                <summary>
+                  <span class="show">Show {hidden.length} more</span>
+                  <span class="hide">Show less</span>
+                </summary>
+                <ul class="highlights">
+                  {hidden.map((item) => (
+                    <li>{emphasizeMetrics(item).map((s) => (s.strong ? <strong>{s.text}</strong> : s.text))}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </article>
+        </li>
       )
-    }
-  </ul>
+    })}
+  </ol>
 </Section>
 
+<script>
+  // Print every highlight, not only the visible ones.
+  const allDetails = () => document.querySelectorAll<HTMLDetailsElement>("details.more")
+  let wasOpen: boolean[] = []
+  window.addEventListener("beforeprint", () => {
+    wasOpen = [...allDetails()].map((d) => d.open)
+    allDetails().forEach((d) => (d.open = true))
+  })
+  window.addEventListener("afterprint", () => {
+    allDetails().forEach((d, i) => (d.open = wasOpen[i] ?? false))
+  })
+</script>
+
 <style>
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+  .timeline {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 22px;
   }
 
-  article h3 {
-    font-weight: 700;
-    color: var(--text-primary);
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
   }
 
-  article a {
-    color: var(--text-primary);
+  .job {
+    position: relative;
+    padding-bottom: 32px;
   }
 
-  article a:hover {
-    text-decoration: underline;
+  .job:last-child {
+    padding-bottom: 0;
   }
 
-  article h4 {
-    color: var(--text-muted);
-    font-weight: 400;
-    font-size: 0.9rem;
-    margin-top: 2px;
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--border-strong);
   }
 
-  .meta {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-top: 2px;
-    opacity: 0.8;
+  .job.current::before {
+    border-color: var(--accent);
+    background: var(--accent);
   }
 
   header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 4px;
+    align-items: baseline;
+    gap: 16px;
   }
 
-  .info-col {
-    flex: 1;
-    min-width: 0;
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
   }
 
-  .date-col {
-    min-width: 170px;
-    text-align: right;
-    flex-shrink: 0;
+  .arrow {
+    font-size: 0.75rem;
     color: var(--text-muted);
-    font-size: 0.85rem;
   }
 
-  time {
-    cursor: default;
+  .position {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .meta,
+  .when {
+    font: 400 0.72rem/1.4 var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .meta {
+    margin-top: 2px;
+  }
+
+  .when {
+    text-align: right;
+    white-space: nowrap;
+    font-size: 0.74rem;
+  }
+
+  .when small {
+    display: block;
+    font-size: 0.7rem;
+    opacity: 0.85;
   }
 
   .highlights {
     list-style: disc;
-    padding-left: 1.2rem;
+    padding-left: 1.1rem;
+    margin-top: 10px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-top: 8px;
-  }
-
-  .highlights li {
-    font-size: 0.9rem;
+    gap: 5px;
     color: var(--text-muted);
-    line-height: 1.5;
+    font-size: 0.88rem;
   }
 
-  @media (width <= 700px) {
-    .date-col {
-      min-width: 120px;
-      text-align: right;
+  .highlights li::marker {
+    color: var(--border-strong);
+  }
+
+  .more summary {
+    list-style: none;
+    cursor: pointer;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .more summary::before {
+    content: "+";
+    font-family: var(--font-mono);
+  }
+
+  .more[open] summary::before {
+    content: "−";
+  }
+
+  .more[open] .show,
+  .more:not([open]) .hide {
+    display: none;
+  }
+
+  .more .highlights {
+    margin-top: 6px;
+  }
+
+  @media (width <= 640px) {
+    header {
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .when {
+      text-align: left;
+    }
+
+    .when small {
+      display: inline;
+      margin-left: 6px;
+    }
+  }
+
+  @media print {
+    .more summary {
+      display: none;
+    }
+
+    .job {
+      padding-bottom: 14px;
     }
   }
 </style>

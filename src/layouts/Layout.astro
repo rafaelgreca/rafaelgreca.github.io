@@ -309,6 +309,43 @@ const { image, url } = basics
     font-family: var(--font-mono);
   }
 
+  /* Simple "title / detail ........ date" rows (Education, Certifications, Languages). */
+  .rows > li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .rows > li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .rows h3 {
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+
+  .rows p {
+    font-size: 0.85rem;
+  }
+
+  .rows .aside {
+    font: 400 0.76rem/1.4 var(--font-mono);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  @media (width <= 640px) {
+    .rows:not(.rows-inline) > li {
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+
   kbd {
     font: 500 0.68rem/1 var(--font-mono);
     background: var(--bg-subtle);

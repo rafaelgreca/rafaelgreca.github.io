@@ -2,20 +2,51 @@
 import Layout from "@/layouts/Layout.astro"
 
 import About from "@/components/sections/About.astro"
+import Certifications from "@/components/sections/Certifications.astro"
+import Contact from "@/components/sections/Contact.astro"
 import Education from "@/components/sections/Education.astro"
 import Experience from "@/components/sections/Experience.astro"
 import Hero from "@/components/sections/Hero.astro"
+import Languages from "@/components/sections/Languages.astro"
 import Projects from "@/components/sections/Projects.astro"
 import Publications from "@/components/sections/Publications.astro"
+import Skills from "@/components/sections/Skills.astro"
 
-import { basics } from "@cv"
+import { basics, certificates, languages } from "@cv"
 ---
 
 <Layout title={`${basics.name} — ${basics.label}`}>
   <Hero />
   <About />
+  <Skills />
   <Experience />
   <Projects />
   <Publications />
   <Education />
+  {(certificates.length > 0 || languages.length > 0) && (
+    <div class="pair">
+      <Certifications />
+      <Languages />
+    </div>
+  )}
+  <Contact />
 </Layout>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 52px 40px;
+    margin-bottom: 64px;
+  }
+
+  .pair > :global(section) {
+    margin-bottom: 0;
+  }
+
+  @media (width <= 640px) {
+    .pair {
+      margin-bottom: 52px;
+    }
+  }
+</style>

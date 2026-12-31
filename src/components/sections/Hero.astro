@@ -5,10 +5,10 @@ import Mail from "@/icons/Mail.astro"
 import Phone from "@/icons/Phone.astro"
 import LinkedIn from "@/icons/LinkedIn.astro"
 import GitHub from "@/icons/GitHub.astro"
-import WorldMap from "@/icons/WorldMap.astro"
+import { CV_PDF, hasCvPdf } from "@/lib/site"
 import type { SocialIcon } from "@/types"
 
-const { name, label, image, location, profiles, phone, email } = basics
+const { name, label, image, location, profiles, phone, email, availability } = basics
 const { city, region } = location
 
 const SOCIAL_ICONS: SocialIcon = {
@@ -16,69 +16,60 @@ const SOCIAL_ICONS: SocialIcon = {
   LinkedIn,
 }
 
-const linkedInfo = profiles.find(({ network }) => network === "LinkedIn")
-const linkedUrl = linkedInfo?.url
-
-const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
+const linkedInUrl = profiles.find(({ network }) => network === "LinkedIn")?.url
+const printInfo = [email, phone, linkedInUrl].filter(Boolean).join(" • ")
 ---
 
-<Section>
+<Section class="hero">
   <div class="container">
     <div class="info">
       <h1>{name}</h1>
-      <h2>{label}</h2>
-      <span>
-        <WorldMap />
+      <p class="label">{label}</p>
+      <p class="location">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
         {city}, {region}
-      </span>
-      <footer class="print">
-        {printInfo}
-      </footer>
-      <footer class="no-print">
-        {
-          email && (
-            <a
-              href={`mailto:${email}`}
-              title={`Send email to ${name} at ${email}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Mail />
-            </a>
-          )
-        }
-        {
-          phone && (
-            <a
-              href={`tel:${phone}`}
-              title={`Call ${name} at ${phone}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Phone />
-            </a>
-          )
-        }
-        {
-          profiles.map(({ network, url, username }) => {
-            const Icon = SOCIAL_ICONS[network]
+      </p>
 
-            return (
-              <a
-                href={url}
-                title={`Visit ${name}'s ${network} profile`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon />
-              </a>
-            )
-          })
-        }
-      </footer>
+      {availability && (
+        <p class="availability">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>{availability}</span>
+        </p>
+      )}
+
+      <p class="print">{printInfo}</p>
+
+      <div class="cta no-print">
+        {email && (
+          <a class="btn btn-primary" href={`mailto:${email}`}>
+            <Mail />
+            Email me
+          </a>
+        )}
+        {hasCvPdf && (
+          <a class="btn" href={CV_PDF} download>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>
+            Download CV
+          </a>
+        )}
+        {phone && (
+          <a class="icon-btn" href={`tel:${phone}`} title={`Call ${phone}`} aria-label={`Call ${phone}`}>
+            <Phone />
+          </a>
+        )}
+        {profiles.map(({ network, url }) => {
+          const Icon = SOCIAL_ICONS[network]
+          return (
+            <a class="icon-btn" href={url} target="_blank" rel="noopener noreferrer" title={network} aria-label={`${name} on ${network}`}>
+              {Icon ? <Icon /> : network}
+            </a>
+          )
+        })}
+      </div>
     </div>
+
     <figure>
-      <img src={image} alt={name} />
+      <img src={image} alt={name} width="132" height="132" />
     </figure>
   </div>
 </Section>
@@ -86,97 +77,147 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
 <style>
   .container {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 32px;
   }
 
   .info {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding-right: 32px;
+    align-items: flex-start;
   }
 
   h1 {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.35rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
 
-  h2 {
-    color: var(--text-secondary);
-    font-weight: 500;
+  .label {
     font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 8px;
     text-wrap: balance;
   }
 
-  img {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    width: 128px;
-    border-radius: 16px;
-  }
-
-  span {
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.85rem;
-    letter-spacing: -0.03rem;
-  }
-
-  footer {
-    color: var(--text-muted);
-    font-size: 0.65rem;
-    display: flex;
-    gap: 4px;
-    margin-top: 8px;
-  }
-
-  footer a {
-    color: var(--icon);
+  .location {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border);
-    padding: 4px;
-    height: 32px;
-    width: 32px;
-    border-radius: 6px;
-    transition: all 0.3s ease;
+    gap: 6px;
+    margin-top: 12px;
+    font: 400 0.76rem/1.4 var(--font-mono);
   }
 
-  footer a:hover {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-strong);
+  .availability {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    max-width: 540px;
+    text-align: left;
   }
 
-  @media (width <= 700px) {
+  .pulse {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ping 2.4s ease-out infinite;
+  }
+
+  @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    align-items: center;
+  }
+
+  .cta :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+
+  img {
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    width: 132px;
+    height: 132px;
+    border-radius: 18px;
+  }
+
+  @media (width <= 640px) {
     .container {
       flex-direction: column-reverse;
+      gap: 20px;
     }
 
     .info {
-      justify-content: center;
       align-items: center;
-      padding-right: 0;
       text-align: center;
     }
 
-    figure {
-      display: flex;
+    h1 {
+      font-size: 1.9rem;
+    }
+
+    .cta {
       justify-content: center;
-      align-items: center;
     }
 
-    h2 {
-      text-wrap: balance;
+    img {
+      width: 104px;
+      height: 104px;
+    }
+  }
+
+  @media print {
+    .availability {
+      background: none;
+      padding: 0;
+      color: var(--text-secondary);
     }
 
-    figure {
-      margin: 0 auto;
+    .pulse {
+      display: none;
+    }
+
+    img {
+      width: 96px;
+      height: 96px;
     }
   }
 </style>

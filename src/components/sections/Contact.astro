@@ -1,0 +1,88 @@
+---
+import Section from "../Section.astro"
+import Mail from "@/icons/Mail.astro"
+import { basics } from "@cv"
+
+const { email, profiles } = basics
+const linkedIn = profiles.find(({ network }) => network === "LinkedIn")
+---
+
+{email && (
+  <Section id="contact" class="no-print">
+    <div class="card">
+      <h2 class="title">Get in touch</h2>
+      <p>
+        I'm open to Machine Learning Engineer and Data Scientist roles in Europe, as well as freelance projects.
+        Email is the best way to reach me.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${email}`}>
+          <Mail />
+          {email}
+        </a>
+        <button class="btn copy" type="button" data-copy={email} aria-live="polite">Copy</button>
+        {linkedIn && (
+          <a class="btn" href={linkedIn.url} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        )}
+      </div>
+    </div>
+  </Section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "")
+        button.textContent = "Copied ✓"
+      } catch {
+        button.textContent = "Copy failed"
+      }
+      setTimeout(() => (button.textContent = "Copy"), 1600)
+    })
+  })
+</script>
+
+<style>
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    background: var(--bg-card);
+  }
+
+  .title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin-top: 6px;
+    max-width: 56ch;
+    font-size: 0.9rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .actions :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+
+  .copy {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  @media (width <= 640px) {
+    .card {
+      padding: 20px;
+    }
+  }
+</style>

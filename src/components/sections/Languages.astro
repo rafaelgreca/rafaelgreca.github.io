@@ -1,0 +1,17 @@
+---
+import Section from "../Section.astro"
+import { languages } from "@cv"
+---
+
+{languages.length > 0 && (
+  <Section title="Languages" id="languages">
+    <ul class="rows rows-inline">
+      {languages.map(({ language, fluency }) => (
+        <li>
+          <h3>{language}</h3>
+          <span class="aside">{fluency}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}

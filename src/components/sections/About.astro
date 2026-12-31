@@ -2,80 +2,44 @@
 import Section from "../Section.astro"
 import { basics, interests } from "@cv"
 
-const { summary, hobbies } = basics
-
-const allKeywords = interests.flatMap(i => i.keywords)
-const hasKeywords = allKeywords.length > 0
-const interestNames = interests.map(i => i.name).filter(Boolean)
+const { summary, hobbies = [] } = basics
+const keywords = interests.flatMap((interest) => interest.keywords)
 ---
 
-<Section title="About">
-  <p>{summary}</p>
+<Section title="About" id="about">
+  <p class="summary">{summary}</p>
 
-  {(hasKeywords || interestNames.length > 0) && (
+  {keywords.length > 0 && (
     <div class="subsection">
       <h3>Interests</h3>
-      {hasKeywords ? (
-        <ul class="tags">
-          {allKeywords.map((keyword) => (
-            <li>{keyword}</li>
-          ))}
-        </ul>
-      ) : (
-        <ul class="tags">
-          {interestNames.map((name) => (
-            <li>{name}</li>
-          ))}
-        </ul>
-      )}
+      <ul class="chips">
+        {keywords.map((keyword) => <li class="chip">{keyword}</li>)}
+      </ul>
     </div>
   )}
 
-  {hobbies && hobbies.length > 0 && (
-    <div class="subsection">
+  {hobbies.length > 0 && (
+    <div class="subsection no-print">
       <h3>Outside of Work</h3>
-      <ul class="tags">
-        {hobbies.map((hobby) => (
-          <li>{hobby}</li>
-        ))}
+      <ul class="chips">
+        {hobbies.map((hobby) => <li class="chip">{hobby}</li>)}
       </ul>
     </div>
   )}
 </Section>
 
 <style>
-  .subsection {
-    margin-top: 24px;
-  }
-
-  .subsection h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 10px;
-  }
-
-  .tags {
-    display: inline-flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .tags li {
-    background: var(--bg-subtle);
-    border-radius: 6px;
+  .summary {
     color: var(--text-secondary);
-    font-size: 0.8rem;
-    font-weight: 500;
-    padding: 0.2rem 0.6rem;
   }
 
-  @media (width <= 700px) {
-    .tags {
-      gap: 6px;
-    }
+  .subsection {
+    margin-top: 22px;
+  }
+
+  h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
   }
 </style>
