@@ -1,0 +1,29 @@
+---
+import Section from "../Section.astro"
+import NoteList from "@/components/NoteList.astro"
+import { getNotes } from "@/lib/notes"
+
+const LATEST = 3
+const notes = await getNotes()
+---
+
+{notes.length > 0 && (
+  <Section title="Notes" id="notes" class="no-print">
+    <NoteList notes={notes.slice(0, LATEST)} />
+    <a class="all" href="/notes/">All notes →</a>
+  </Section>
+)}
+
+<style>
+  .all {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .all:hover {
+    color: var(--accent-ink);
+  }
+</style>

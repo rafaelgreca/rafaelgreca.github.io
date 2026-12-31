@@ -11,6 +11,7 @@ import Nav from "@/components/Nav.astro"
 import Footer from "@/components/Footer.astro"
 import KeyboardManager from "@/components/KeyboardManager.astro"
 import { basics } from "@cv"
+import { getNotes } from "@/lib/notes"
 
 interface Props {
   title: string
@@ -24,6 +25,7 @@ const { title, description = basics.summary, jsonLd, noindex = false } = Astro.p
 const { image } = basics
 const canonical = new URL(Astro.url.pathname, Astro.site ?? basics.url).href
 const ogImage = new URL("/og.png", Astro.site ?? basics.url).href
+const showNotes = (await getNotes()).length > 0
 ---
 
 <!doctype html>
@@ -71,7 +73,7 @@ const ogImage = new URL("/og.png", Astro.site ?? basics.url).href
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    <Nav />
+    <Nav showNotes={showNotes} />
     <main id="content">
       <slot />
     </main>
@@ -379,6 +381,13 @@ const ogImage = new URL("/og.png", Astro.site ?? basics.url).href
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+
+  /* Code blocks in notes: Shiki renders both themes; switch with the site theme. */
+  :root[data-theme="dark"] .astro-code,
+  :root[data-theme="dark"] .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
   }
 
   /* Command palette (hotkeypad) follows the site theme. */

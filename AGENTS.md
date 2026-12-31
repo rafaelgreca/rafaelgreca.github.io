@@ -25,8 +25,12 @@ The copy is Rafael's own writing and must sound like a person, not marketing. Wh
 
 ## Notes (blog)
 
-- Posts are Markdown in `src/content/notes/` with frontmatter `title`, `description`, `date` and optional `draft: true`.
-- Drafts never render. The home Notes section and nav link appear only once a published post exists.
+- Posts are Markdown in `src/content/notes/` with frontmatter `title`, `description`, `date` and optional `draft: true`. `example-post.md` is a draft template.
+- Drafts render only in `pnpm dev`. With no published post, `/notes` isn't generated and the home Notes section and nav link stay hidden. Publishing the first post turns all three on.
+
+## CV PDF
+
+`public/cv.pdf` is optional. Every "Download CV" link (nav, hero, palette) is rendered only when that file exists (`src/lib/site.ts`).
 
 ## Build and deploy
 
