@@ -7,7 +7,7 @@
     "phone": "",
     "url": "https://rgrecav.com/",
     "summary": "I'm a self-taught, dedicated professional passionate about Artificial Intelligence. I actively seek out new challenges, keep up with the latest advances, and work on personal projects to deepen my knowledge. My main areas of interest include Natural Language Processing, Deep Learning, Machine Learning, MLOps, and Python.",
-    "availability": "Open to remote or on-site opportunities across Europe as a Machine Learning Engineer or Data Scientist. Eligible to work in the EU without visa sponsorship.",
+    "availability": "Open to remote or on-site opportunities across Europe as a Machine Learning Engineer or Data Scientist. Italian citizen with an EU passport, eligible to work in the EU without visa sponsorship.",
     "hobbies": [
       "Watching movies",
       "Watching soccer and basketball",
@@ -42,7 +42,14 @@
       "startDate": "2026-03",
       "endDate": null,
       "location": "Curitiba, Paraná, Brazil",
-      "workType": "Remote"
+      "workType": "Remote",
+      "highlights": [
+        "Developed an LLM-based solution to identify clients’ products in call transcripts, together with key indicators such as sentiment analysis and adherence, and built a dashboard to highlight key insights about sellers and products.",
+        "Used LLM- and NLP-based techniques to analyze thousands of sales meetings and statistical methods to validate hypotheses, obtaining important signals about leads and client interactions throughout deals. This work is the core of the company’s new product, called SignalGraph, which is currently under development.",
+        "Used prompt engineering with the OpenAI API and manual validation to support data labeling and validation, ensuring high-quality datasets for training ML models.",
+        "Assisted members of the data team and internal teams in solving data analysis problems and provided guidance during the team’s development and restructuring.",
+        "Currently leading and developing a new end-to-end project focused on creating synthetic data from sales calls (the core solution of the company’s new product), serving as a mentor and solo data scientist while delegating tasks to a multidisciplinary team."
+      ]
     },
     {
       "name": "Driva",
@@ -114,33 +121,81 @@
   ],
   "skills": [
     {
-      "category": "Languages & data",
+      "category": "Programming Languages",
       "keywords": [
         "Python",
         "C",
-        "PySpark",
-        "Pandas",
-        "NumPy"
+        "SQL"
       ]
     },
     {
-      "category": "ML & deep learning",
+      "category": "Data Wrangling, Analysis & Visualization",
+      "keywords": [
+        "Pandas",
+        "NumPy",
+        "PySpark",
+        "Matplotlib",
+        "Seaborn",
+        "SciPy",
+        "Plotly",
+        "Folium",
+        "Databricks"
+      ]
+    },
+    {
+      "category": "Machine Learning (ML)",
       "keywords": [
         "Scikit-learn",
-        "PyTorch",
+        "XGBoost",
+        "LightGBM",
         "Keras",
-        "NLP",
-        "Speech & audio",
-        "LLMs / OpenAI API",
-        "Multi-agent systems"
+        "TensorFlow",
+        "PyTorch",
+        "Optuna",
+        "Speech & audio"
       ]
     },
     {
-      "category": "MLOps & cloud",
+      "category": "Natural Language Processing (NLP)",
       "keywords": [
+        "Transformers",
+        "spaCy",
+        "NLTK",
+        "Gensim",
+        "BERT",
+        "Word2Vec",
+        "GloVe",
+        "Hugging Face",
+        "Spark ML"
+      ]
+    },
+    {
+      "category": "MLOps",
+      "keywords": [
+        "FastAPI",
+        "Streamlit",
+        "Flask",
+        "Docker",
+        "MLflow",
         "AWS",
         "Git",
-        "MLOps"
+        "CI/CD (GitHub Actions)",
+        "Pydantic",
+        "PyTest",
+        "Unittest",
+        "Loguru",
+        "Evidently AI",
+        "Terraform"
+      ]
+    },
+    {
+      "category": "LLMs & Generative AI",
+      "keywords": [
+        "OpenAI API",
+        "Prompt Engineering",
+        "LangChain",
+        "LangGraph",
+        "Multi-agent systems"
       ]
     }
   ],

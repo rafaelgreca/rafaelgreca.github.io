@@ -5,7 +5,7 @@ import Mail from "@/icons/Mail.astro"
 import Phone from "@/icons/Phone.astro"
 import LinkedIn from "@/icons/LinkedIn.astro"
 import GitHub from "@/icons/GitHub.astro"
-import { CV_PDF, hasCvPdf } from "@/lib/site"
+import { CV_FILENAME, CV_PDF, hasCvPdf } from "@/lib/site"
 import type { SocialIcon } from "@/types"
 
 const { name, label, image, location, profiles, phone, email, availability } = basics
@@ -47,7 +47,7 @@ const printInfo = [email, phone, linkedInUrl].filter(Boolean).join(" • ")
           </a>
         )}
         {hasCvPdf && (
-          <a class="btn" href={CV_PDF} download>
+          <a class="btn" href={CV_PDF} download={CV_FILENAME}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>
             Download CV
           </a>
