@@ -7,7 +7,7 @@
     "phone": "",
     "url": "https://rgrecav.com/",
     "summary": "I'm a self-taught, dedicated professional passionate about Artificial Intelligence. I actively seek out new challenges, keep up with the latest advances, and work on personal projects to deepen my knowledge. My main areas of interest include Natural Language Processing, Deep Learning, Machine Learning, MLOps, and Python.",
-    "availability": "Open to remote or on-site opportunities across Europe as a Machine Learning Engineer or Data Scientist. Eligible to work in the EU without visa sponsorship.",
+    "availability": "Open to remote or on-site opportunities across Europe as a Machine Learning Engineer or Data Scientist. Italian citizen with an EU passport, eligible to work in the EU without visa sponsorship.",
     "hobbies": [
       "Watching movies",
       "Watching soccer and basketball",
@@ -114,33 +114,81 @@
   ],
   "skills": [
     {
-      "category": "Languages & data",
+      "category": "Programming Languages",
       "keywords": [
         "Python",
         "C",
-        "PySpark",
-        "Pandas",
-        "NumPy"
+        "SQL"
       ]
     },
     {
-      "category": "ML & deep learning",
+      "category": "Data Wrangling, Analysis & Visualization",
+      "keywords": [
+        "Pandas",
+        "NumPy",
+        "PySpark",
+        "Matplotlib",
+        "Seaborn",
+        "SciPy",
+        "Plotly",
+        "Folium",
+        "Databricks"
+      ]
+    },
+    {
+      "category": "Machine Learning (ML)",
       "keywords": [
         "Scikit-learn",
-        "PyTorch",
+        "XGBoost",
+        "LightGBM",
         "Keras",
-        "NLP",
-        "Speech & audio",
-        "LLMs / OpenAI API",
-        "Multi-agent systems"
+        "TensorFlow",
+        "PyTorch",
+        "Optuna",
+        "Speech & audio"
       ]
     },
     {
-      "category": "MLOps & cloud",
+      "category": "Natural Language Processing (NLP)",
       "keywords": [
+        "Transformers",
+        "spaCy",
+        "NLTK",
+        "Gensim",
+        "BERT",
+        "Word2Vec",
+        "GloVe",
+        "Hugging Face",
+        "Spark ML"
+      ]
+    },
+    {
+      "category": "MLOps",
+      "keywords": [
+        "FastAPI",
+        "Streamlit",
+        "Flask",
+        "Docker",
+        "MLflow",
         "AWS",
         "Git",
-        "MLOps"
+        "CI/CD (GitHub Actions)",
+        "Pydantic",
+        "PyTest",
+        "Unittest",
+        "Loguru",
+        "Evidently AI",
+        "Terraform"
+      ]
+    },
+    {
+      "category": "LLMs & Generative AI",
+      "keywords": [
+        "OpenAI API",
+        "Prompt Engineering",
+        "LangChain",
+        "LangGraph",
+        "Multi-agent systems"
       ]
     }
   ],
