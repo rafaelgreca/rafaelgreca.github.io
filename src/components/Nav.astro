@@ -26,7 +26,7 @@ const links = [
       </ul>
     </nav>
     <div class="actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
         <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
         <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
       </button>
@@ -41,11 +41,30 @@ const links = [
 </header>
 
 <script>
+  const root = document.documentElement
   const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]")
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+
+  const applyTheme = (theme: string) => {
+    root.dataset.theme = theme
+    toggle?.setAttribute("aria-pressed", String(theme === "dark"))
+    if (themeColor) themeColor.content = theme === "dark" ? "#0b0f17" : "#ffffff"
+  }
+
+  applyTheme(root.dataset.theme ?? "light")
+
+  // Until the visitor picks a theme, follow the OS setting live.
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+    let stored = null
+    try {
+      stored = localStorage.getItem("theme")
+    } catch {}
+    if (!stored) applyTheme(event.matches ? "dark" : "light")
+  })
+
   toggle?.addEventListener("click", () => {
-    const root = document.documentElement
     const next = root.dataset.theme === "dark" ? "light" : "dark"
-    root.dataset.theme = next
+    applyTheme(next)
     try {
       localStorage.setItem("theme", next)
     } catch {}
@@ -63,7 +82,7 @@ const links = [
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
           for (const link of navLinks) {
-            if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "true")
+            if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location")
             else link.removeAttribute("aria-current")
           }
         }
@@ -96,6 +115,7 @@ const links = [
   }
 
   .brand {
+    padding: 8px 0;
     font: 500 0.8rem/1 var(--font-mono);
     letter-spacing: 0.02em;
     color: var(--text-primary);

@@ -81,4 +81,48 @@ const commands = [
   document.querySelectorAll("[data-open-palette]").forEach((el) =>
     el.addEventListener("click", () => hotkeypad.open())
   )
+
+  // hotkeypad 0.1.0 hides non-matching commands while you type but keeps the highlight
+  // (and Enter / arrow keys) on hidden ones, and it keeps the filter after closing.
+  // These listeners keep the highlight on visible commands only.
+  const pad = hotkeypad.instance
+  const allItems = () => [...pad.querySelectorAll<HTMLElement>("li[data-hotkey]")]
+  const visibleItems = () =>
+    allItems().filter(
+      (li) => li.style.display !== "none" && li.closest<HTMLElement>("[data-section]")?.style.display !== "none"
+    )
+  const setActive = (item?: HTMLElement) => {
+    allItems().forEach((li) => li.removeAttribute("data-active"))
+    item?.setAttribute("data-active", "")
+    item?.scrollIntoView({ block: "nearest" })
+  }
+
+  pad.addEventListener("input", () => setActive(visibleItems()[0]))
+
+  pad.addEventListener(
+    "keydown",
+    (event) => {
+      const items = visibleItems()
+      if (event.key === "Enter" && items.length === 0) {
+        event.preventDefault()
+        event.stopPropagation()
+        return
+      }
+      if (!["ArrowDown", "ArrowUp", "Tab"].includes(event.key) || items.length === 0) return
+      event.preventDefault()
+      event.stopPropagation()
+      const current = items.findIndex((li) => li.hasAttribute("data-active"))
+      const step = event.key === "ArrowUp" || (event.key === "Tab" && event.shiftKey) ? -1 : 1
+      const next = current === -1 ? (step > 0 ? 0 : items.length - 1) : (current + step + items.length) % items.length
+      setActive(items[next])
+    },
+    { capture: true }
+  )
+
+  // Start every opening with the full, unfiltered list.
+  window.addEventListener("hotkeypad:close", () => {
+    pad.querySelectorAll<HTMLElement>("li[data-hotkey]").forEach((li) => (li.style.display = "flex"))
+    pad.querySelectorAll<HTMLElement>("[data-section]").forEach((section) => (section.style.display = "block"))
+    setActive(allItems()[0])
+  })
 </script>

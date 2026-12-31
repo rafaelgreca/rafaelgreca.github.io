@@ -9,6 +9,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
+  # Rebuild monthly so build-time values (job durations, footer year) stay current.
+  schedule:
+    - cron: "0 6 1 * *"
+
 # Allow this job to clone the repo and create a page deployment
 permissions:
   contents: read

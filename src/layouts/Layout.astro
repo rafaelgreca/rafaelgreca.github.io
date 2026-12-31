@@ -22,7 +22,6 @@ interface Props {
 }
 
 const { title, description = basics.summary, jsonLd, noindex = false } = Astro.props
-const { image } = basics
 const canonical = new URL(Astro.url.pathname, Astro.site ?? basics.url).href
 const ogImage = new URL("/og.png", Astro.site ?? basics.url).href
 const showNotes = (await getNotes()).length > 0
@@ -36,8 +35,9 @@ const showNotes = (await getNotes()).length > 0
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" href="/icon.png" />
-    <link rel="preload" as="image" href={image} />
+    <link rel="apple-touch-icon" href="/icon.png" />
 
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -67,7 +67,10 @@ const showNotes = (await getNotes()).length > 0
           stored = localStorage.getItem("theme")
         } catch {}
         const dark = matchMedia("(prefers-color-scheme: dark)").matches
-        document.documentElement.dataset.theme = stored ?? (dark ? "dark" : "light")
+        const theme = stored ?? (dark ? "dark" : "light")
+        document.documentElement.dataset.theme = theme
+        // Browser UI colour (mobile address bar) follows the theme; Nav.astro updates it on toggle.
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b0f17" : "#ffffff"
       })()
     </script>
   </head>
@@ -169,6 +172,13 @@ const showNotes = (await getNotes()).length > 0
   h4 {
     margin: 0;
     color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
   }
 
   p {
@@ -309,6 +319,7 @@ const showNotes = (await getNotes()).length > 0
   }
 
   .links a {
+    padding-block: 4px;
     color: var(--text-secondary);
   }
 

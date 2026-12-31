@@ -36,7 +36,7 @@ const person = {
 }
 ---
 
-<Layout title={`${basics.name} — ${basics.label}`} jsonLd={person}>
+<Layout title={`${basics.name} — ${basics.label}`} description={basics.availability ?? basics.summary} jsonLd={person}>
   <Hero />
   <About />
   <Skills />

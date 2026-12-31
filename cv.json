@@ -213,7 +213,7 @@
         "Macedo, A. A."
       ],
       "doi": "https://doi.org/10.22456/2175-2745.143123",
-      "code": "https://github.com/rafaelgreca/ser-wavele"
+      "code": "https://github.com/rafaelgreca/ser-wavelet"
     },
     {
       "name": "Environmental Monitoring with Low-Processing Embedded AI through Sound Event Classification",
@@ -312,7 +312,7 @@
         "Deep Learning",
         "PyTorch"
       ],
-      "github": "https://github.com/rafaelgreca/ser-wavele",
+      "github": "https://github.com/rafaelgreca/ser-wavelet",
       "paper": "https://doi.org/10.22456/2175-2745.143123"
     },
     {
