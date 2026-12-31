@@ -1,0 +1,146 @@
+---
+import { CV_PDF, hasCvPdf } from "@/lib/site"
+
+interface Props {
+  showNotes?: boolean
+}
+
+const { showNotes = false } = Astro.props
+
+const links = [
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#publications", label: "Publications" },
+  ...(showNotes ? [{ href: "/notes/", label: "Notes" }] : []),
+  { href: "/#contact", label: "Contact" },
+]
+---
+
+<header class="nav no-print">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Home">rgrecav</a>
+    <nav aria-label="Sections">
+      <ul>
+        {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+        <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      </button>
+      {hasCvPdf && (
+        <a class="btn btn-sm" href={CV_PDF} download>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>
+          CV<span class="long">&nbsp;(PDF)</span>
+        </a>
+      )}
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]")
+  toggle?.addEventListener("click", () => {
+    const root = document.documentElement
+    const next = root.dataset.theme === "dark" ? "light" : "dark"
+    root.dataset.theme = next
+    try {
+      localStorage.setItem("theme", next)
+    } catch {}
+  })
+
+  // Highlight the nav link of the section currently on screen.
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>(".nav a[href^='/#']")]
+  const targets = navLinks
+    .map((link) => document.getElementById(link.hash.slice(1)))
+    .filter((el): el is HTMLElement => el !== null)
+
+  if (targets.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          for (const link of navLinks) {
+            if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "true")
+            else link.removeAttribute("aria-current")
+          }
+        }
+      },
+      { rootMargin: "-30% 0px -60% 0px" }
+    )
+    targets.forEach((el) => observer.observe(el))
+  }
+</script>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    height: var(--nav-height);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .brand {
+    font: 500 0.8rem/1 var(--font-mono);
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    margin-right: auto;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 16px;
+    font-size: 0.82rem;
+  }
+
+  nav a {
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--text-primary);
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .actions .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  :global([data-theme="dark"]) .moon,
+  :global([data-theme="light"]) .sun {
+    display: none;
+  }
+
+  @media (width <= 640px) {
+    nav {
+      display: none;
+    }
+
+    .long {
+      display: none;
+    }
+  }
+</style>

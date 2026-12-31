@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/ibm-plex-sans": "^6.0.2",
     "astro": "^7.1.6",
     "hotkeypad": "0.1.0",
     "typescript": "5.9.3"
@@ -19,5 +21,8 @@
     "onlyBuiltDependencies": [
       "esbuild"
     ]
+  },
+  "devDependencies": {
+    "@types/node": "^22"
   }
 }
