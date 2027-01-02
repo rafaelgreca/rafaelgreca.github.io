@@ -38,7 +38,7 @@ const VISIBLE_HIGHLIGHTS = 3
             </header>
 
             {visible.length > 0 && (
-              <ul class="highlights">
+              <ul class="highlights justify">
                 {visible.map((item) => (
                   <li>{emphasize(item).map((s) => (s.strong ? <strong>{s.text}</strong> : s.text))}</li>
                 ))}
@@ -51,7 +51,7 @@ const VISIBLE_HIGHLIGHTS = 3
                   <span class="show">Show {hidden.length} more</span>
                   <span class="hide">Show less</span>
                 </summary>
-                <ul class="highlights">
+                <ul class="highlights justify">
                   {hidden.map((item) => (
                     <li>{emphasize(item).map((s) => (s.strong ? <strong>{s.text}</strong> : s.text))}</li>
                   ))}
