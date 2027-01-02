@@ -189,6 +189,16 @@ const showNotes = (await getNotes()).length > 0
     text-wrap: pretty;
   }
 
+  /* Justified body copy. Only for long prose in the full-width column: narrow
+     screens and short lines get rivers, so they stay left-aligned. */
+  @media (min-width: 720px), print {
+    .justify {
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+  }
+
   strong {
     font-weight: 600;
     color: var(--text-primary);
